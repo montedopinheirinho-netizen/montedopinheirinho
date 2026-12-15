@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function Header() {
         {/* Logótipo APENAS EM IMAGEM */}
         <Link href="/" className="flex items-center">
           <div className="w-12 h-12 md:w-16 md:h-14 relative flex-shrink-0">
-            <img src="/logo-official.png" alt="Logotipo Monte do Pinheirinho" className="w-full h-full object-contain" />
+            <Image src="/logo-official.png" alt="Logotipo Monte do Pinheirinho" fill sizes="(min-width: 768px) 64px, 48px" quality={90} loading="eager" className="object-contain" />
           </div>
         </Link>
         

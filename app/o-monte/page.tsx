@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { pageMetadata } from "../../lib/site";
 
@@ -51,7 +52,7 @@ export default function OMonte() {
       <section className="bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 items-center">
           <div className="h-72 md:h-[600px] w-full relative">
-            <img src="/quarto-principal.JPG" alt="Quarto Principal" className="w-full h-full object-cover" />
+            <Image src="/quarto-principal.JPG" alt="Quarto Principal" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="p-10 md:p-20 flex flex-col justify-center">
             <span className="text-[10px] md:text-xs uppercase tracking-widest text-stone-400 font-medium mb-4">Descanso Absoluto</span>
@@ -75,7 +76,7 @@ export default function OMonte() {
             </ul>
           </div>
           <div className="h-72 md:h-[600px] w-full relative order-first md:order-last">
-            <img src="/sala-comum.jpg" alt="Sala Comum e Cozinha" className="w-full h-full object-cover" />
+            <Image src="/sala-comum.jpg" alt="Sala Comum e Cozinha" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -122,17 +123,17 @@ export default function OMonte() {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
-            <img src="/galeria-1.JPG" alt="Galeria 1" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-2.JPG" alt="Galeria 2" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-3.JPG" alt="Galeria 3" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-4.JPG" alt="Galeria 4" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-5.jpeg" alt="Galeria 5" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-1.JPG" alt="Galeria 1" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-2.JPG" alt="Galeria 2" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-3.JPG" alt="Galeria 3" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-4.JPG" alt="Galeria 4" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-5.jpeg" alt="Galeria 5" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
             
-            <img src="/galeria-6.jpeg" alt="Galeria 6" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-7.jpg" alt="Galeria 7" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-8.jpg" alt="Galeria 8" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-9.jpg" alt="Galeria 9" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
-            <img src="/galeria-10.jpg" alt="Galeria 10" className="w-full h-48 md:h-56 object-cover border border-stone-200" />
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-6.jpeg" alt="Galeria 6" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-7.jpg" alt="Galeria 7" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-8.jpg" alt="Galeria 8" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-9.jpg" alt="Galeria 9" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
+            <div className="relative w-full h-48 md:h-56 border border-stone-200"><Image src="/galeria-10.jpg" alt="Galeria 10" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)" className="object-cover" /></div>
           </div>
         </div>
       </section>
