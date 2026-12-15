@@ -1,3 +1,13 @@
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Política de Privacidade | Monte do Pinheirinho",
+  description: "Política de privacidade do Monte do Pinheirinho, alojamento local em Santiago do Cacém: que dados pessoais recolhemos nos pedidos de reserva e contacto e quais são os seus direitos ao abrigo do RGPD.",
+  path: "/privacidade",
+  image: "/foto-espaco.jpeg",
+  imageAlt: "Casa de campo do Monte do Pinheirinho no Alentejo",
+});
+
 export default function PoliticaPrivacidade() {
   return (
     <div className="flex flex-col w-full bg-white text-[#112535] min-h-screen pt-16 pb-24">

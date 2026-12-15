@@ -1,3 +1,13 @@
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Termos e Condições | Monte do Pinheirinho",
+  description: "Termos e condições de reserva e estadia no Monte do Pinheirinho, alojamento local em Santiago do Cacém (Registo AL 38186/AL): horários, pagamento, caução e cancelamentos.",
+  path: "/termos",
+  image: "/foto-espaco.jpeg",
+  imageAlt: "Casa de campo do Monte do Pinheirinho no Alentejo",
+});
+
 export default function TermosCondicoes() {
   return (
     <div className="flex flex-col w-full bg-white text-[#084063] min-h-screen pt-16 pb-24">
@@ -9,7 +19,7 @@ export default function TermosCondicoes() {
           <section>
             <h2 className="text-lg font-medium uppercase tracking-wider text-[#084063] mb-4">1. Âmbito e Caraterísticas da Propriedade</h2>
             <p>
-              O Monte do Pinheirinho é uma propriedade privada com 6 hectares situada em Foros do Malhão / Foros do Moinho, Santiago do Cacém (Registo AL: 38186/AL). A casa de férias dispõe de 200 m², 5 quartos, 2 casas de banho, cozinha totalmente equipada e piscina exterior privada.
+              O Monte do Pinheirinho é uma propriedade privada com 6 hectares situada em Foros do Malhão, 7540-401 Santiago do Cacém (Registo AL: 38186/AL). A casa de férias dispõe de 200 m², 5 quartos, 2 casas de banho, cozinha totalmente equipada e piscina exterior privada.
             </p>
           </section>
 

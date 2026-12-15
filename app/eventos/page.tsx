@@ -1,5 +1,15 @@
 import Link from "next/link";
 
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Casamentos e Eventos no Alentejo | Monte do Pinheirinho",
+  description: "Celebre casamentos, aniversários e eventos de empresa em 6 hectares de privacidade em Santiago do Cacém, com relvado, alpendre e piscina junto à Costa Vicentina. Peça um orçamento.",
+  path: "/eventos",
+  image: "/foto-piscina.jpeg",
+  imageAlt: "Piscina e relvado do Monte do Pinheirinho para celebrações",
+});
+
 export default function Eventos() {
   return (
     <div className="flex flex-col w-full bg-white text-[#112535] pt-20">

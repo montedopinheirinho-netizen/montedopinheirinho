@@ -1,5 +1,15 @@
 import Link from "next/link";
 
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "A Casa: 5 Quartos, Piscina e 6 Hectares | Monte do Pinheirinho",
+  description: "Conheça a casa do Monte do Pinheirinho em Santiago do Cacém: 5 quartos, 2 casas de banho, sala com lareira, cozinha equipada, piscina exterior privada e 6 hectares de privacidade no Alentejo.",
+  path: "/o-monte",
+  image: "/sala-comum.jpg",
+  imageAlt: "Sala comum e cozinha do Monte do Pinheirinho",
+});
+
 export default function OMonte() {
   return (
     <div className="flex flex-col w-full bg-white text-[#084063] pt-20">
@@ -11,7 +21,7 @@ export default function OMonte() {
         </h1>
         <div className="w-12 h-[1px] bg-[#084063] mx-auto mb-8"></div>
         <p className="text-stone-500 font-light leading-relaxed text-sm md:text-base">
-          6 hectares de privacidade absoluta no Baixo Alentejo, a apenas 1h15 de Lisboa e a 20 minutos das praias da Costa Vicentina. Um refúgio pensado para acolher o seu grupo com total conforto, unindo a traça típica alentejana a comodidades de excelência.
+          6 hectares de privacidade absoluta no Baixo Alentejo, a apenas 1h30 de Lisboa e a 20 minutos das praias da Costa Vicentina. Um refúgio pensado para acolher o seu grupo com total conforto, unindo a traça típica alentejana a comodidades de excelência.
         </p>
       </section>
 
@@ -31,8 +41,8 @@ export default function OMonte() {
             <p className="text-[10px] uppercase tracking-widest text-stone-500">Terreno Privado</p>
           </div>
           <div className="p-6 bg-white border border-stone-100 shadow-sm">
-            <p className="text-2xl font-light mb-1">9.3</p>
-            <p className="text-[10px] uppercase tracking-widest text-stone-500">Pontuação Média</p>
+            <p className="text-2xl font-light mb-1">9.3 / 10</p>
+            <p className="text-[10px] uppercase tracking-widest text-stone-500">Avaliação no Booking.com</p>
           </div>
         </div>
       </section>

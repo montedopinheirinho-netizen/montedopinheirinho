@@ -1,5 +1,15 @@
 import Link from "next/link";
 
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Guia de Santiago do Cacém e da Costa Vicentina | Monte do Pinheirinho",
+  description: "O que visitar a partir do Monte do Pinheirinho: Porto Covo e a Ilha do Pessegueiro a 20 minutos, Vila Nova de Milfontes, Sines, barragens, trilhos da Rota Vicentina e restaurantes do Alentejo Litoral.",
+  path: "/regiao",
+  image: "/foto-porto-covo.jpg",
+  imageAlt: "Ilha do Pessegueiro e Porto Covo, Costa Vicentina",
+});
+
 export default function Regiao() {
   // Coordenadas exatas do Monte do Pinheirinho para o ponto de partida do GPS
   const originCoords = "37.9011002,-8.5109246";
