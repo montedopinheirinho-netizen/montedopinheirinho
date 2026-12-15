@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { pageMetadata } from "../../lib/site";
 
@@ -31,7 +32,7 @@ export default function Eventos() {
         <div className="grid grid-cols-1 md:grid-cols-2 items-center">
           <div className="h-72 md:h-[500px] w-full relative">
             {/* Atualizado para eventos-casamento.png */}
-            <img src="/eventos-casamento.png" alt="Casamentos e Jantares Privados" className="w-full h-full object-cover" />
+            <Image src="/eventos-casamento.png" alt="Casamentos e Jantares Privados" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="p-10 md:p-20 flex flex-col justify-center">
             <h2 className="text-2xl font-light uppercase tracking-widest mb-6">Celebrações Privadas</h2>
@@ -56,7 +57,7 @@ export default function Eventos() {
           </div>
           <div className="h-72 md:h-[500px] w-full relative order-first md:order-last">
             {/* Atualizado para eventos-corporate.png */}
-            <img src="/eventos-corporate.png" alt="Eventos Corporativos" className="w-full h-full object-cover" />
+            <Image src="/eventos-corporate.png" alt="Eventos Corporativos" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

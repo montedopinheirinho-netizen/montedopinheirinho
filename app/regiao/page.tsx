@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { pageMetadata } from "../../lib/site";
 
@@ -67,7 +68,7 @@ export default function Regiao() {
             </div>
           </div>
           <div className="h-64 md:h-[450px] w-full relative order-first md:order-last border border-stone-200 shadow-sm">
-            <img src="/foto-barragem.jpg" alt="Barragem e Trilhos no Alentejo" className="w-full h-full object-cover" />
+            <Image src="/foto-barragem.jpg" alt="Barragem e Trilhos no Alentejo" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
           </div>
         </div>
       </section>
@@ -76,7 +77,7 @@ export default function Regiao() {
       <section className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
           <div className="h-64 md:h-[450px] w-full relative border border-stone-200 shadow-sm">
-            <img src="/foto-santiago2.jpg" alt="Castelo de Santiago do Cacém" className="w-full h-full object-cover" />
+            <Image src="/foto-santiago2.jpg" alt="Castelo de Santiago do Cacém" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
           </div>
           <div>
             <span className="text-[10px] md:text-xs uppercase tracking-widest text-stone-400 font-medium mb-4 block">História e Conveniência (15 min)</span>
@@ -123,7 +124,7 @@ export default function Regiao() {
             {/* CARD: PORTO COVO */}
             <div className="bg-white border border-stone-200 shadow-sm flex flex-col h-full group">
               <div className="h-48 overflow-hidden relative">
-                <img src="/foto-porto-covo.jpg" alt="Ilha do Pessegueiro e Porto Covo" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-porto-covo.jpg" alt="Ilha do Pessegueiro e Porto Covo" fill sizes="(min-width: 1280px) 395px, (min-width: 768px) calc(33vw - 37px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-8 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium uppercase tracking-widest mb-2 text-[#084063]">Porto Covo</h3>
@@ -145,7 +146,7 @@ export default function Regiao() {
             {/* CARD: MILFONTES */}
             <div className="bg-white border border-stone-200 shadow-sm flex flex-col h-full group">
               <div className="h-48 overflow-hidden relative">
-                <img src="/foto-milfontes.jpg" alt="Vila Nova de Milfontes" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-milfontes.jpg" alt="Vila Nova de Milfontes" fill sizes="(min-width: 1280px) 395px, (min-width: 768px) calc(33vw - 37px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-8 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium uppercase tracking-widest mb-2 text-[#084063]">V. N. de Milfontes</h3>
@@ -167,7 +168,7 @@ export default function Regiao() {
             {/* CARD: SINES */}
             <div className="bg-white border border-stone-200 shadow-sm flex flex-col h-full group">
               <div className="h-48 overflow-hidden relative">
-                <img src="/foto-sines.webp" alt="Baía de Sines" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-sines.webp" alt="Baía de Sines" fill sizes="(min-width: 1280px) 395px, (min-width: 768px) calc(33vw - 37px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-8 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium uppercase tracking-widest mb-2 text-[#084063]">Sines</h3>
@@ -210,7 +211,7 @@ export default function Regiao() {
             {/* Restaurante 1 */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-celso.jpg" alt="Tasca do Celso" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-celso.jpg" alt="Tasca do Celso" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">A Tasca do Celso</h3>
@@ -228,7 +229,7 @@ export default function Regiao() {
             {/* Restaurante 2 */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-mercado.jpg" alt="Mercado à Mesa" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-mercado.jpg" alt="Mercado à Mesa" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">Mercado à Mesa</h3>
@@ -243,7 +244,7 @@ export default function Regiao() {
             {/* Restaurante 3 */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-miramar.jpg" alt="Miramar" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-miramar.jpg" alt="Miramar" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">Miramar</h3>
@@ -258,7 +259,7 @@ export default function Regiao() {
             {/* Restaurante 4 */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-pescador.jpg" alt="O Pescador" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-pescador.jpg" alt="O Pescador" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">O Pescador</h3>
@@ -273,7 +274,7 @@ export default function Regiao() {
             {/* Restaurante 5 */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-bellavita.jpg" alt="La Bella Vita" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-bellavita.jpg" alt="La Bella Vita" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">La Bella Vita</h3>
@@ -288,7 +289,7 @@ export default function Regiao() {
             {/* Restaurante 6 */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-ventura.jpg" alt="Café Ventura" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-ventura.jpg" alt="Café Ventura" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">Café Ventura</h3>
@@ -303,7 +304,7 @@ export default function Regiao() {
             {/* Restaurante 7 - A Paragem */}
             <div className="border border-stone-200 shadow-sm flex flex-col group">
               <div className="h-40 overflow-hidden relative">
-                <img src="/foto-paragem.jpg" alt="A Paragem" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src="/foto-paragem.jpg" alt="A Paragem" fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33vw - 37px), (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-6 flex flex-col flex-grow bg-stone-50">
                 <h3 className="text-lg font-medium uppercase tracking-widest mb-1 text-[#084063]">A Paragem</h3>
@@ -331,7 +332,7 @@ export default function Regiao() {
           
           <div className="border border-stone-200 bg-white p-8 md:p-12 flex flex-col md:flex-row items-center gap-12 shadow-sm">
             <div className="w-full md:w-1/3 h-48 bg-stone-50 flex items-center justify-center p-6 border border-stone-200">
-              <img src="/logo-pecados.png" alt="Logótipo Pecados do Alentejo" className="w-full h-full object-contain" />
+              <div className="relative w-full h-full"><Image src="/logo-pecados.png" alt="Logótipo Pecados do Alentejo" fill sizes="(min-width: 1280px) 360px, (min-width: 768px) calc(33vw - 80px), calc(100vw - 144px)" quality={90} className="object-contain" /></div>
             </div>
             <div className="w-full md:w-2/3 flex flex-col">
               <h3 className="text-xl font-medium uppercase tracking-widest mb-4 text-[#084063]">Pecados do Alentejo</h3>

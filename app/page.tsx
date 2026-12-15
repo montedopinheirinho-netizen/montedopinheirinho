@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { pageMetadata } from "../lib/site";
 
@@ -16,10 +17,16 @@ export default function Home() {
       
       {/* 1. HERO SECTION APENAS COM TEXTO */}
       <section className="relative h-screen w-full flex items-center justify-center pt-16">
-        <div 
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: "url('/foto-hero.png')", backgroundColor: "#084063" }} 
-        />
+        <div className="absolute inset-0 z-0 bg-[#084063]">
+          <Image
+            src="/foto-hero.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
         <div className="absolute inset-0 bg-black/40 z-10" />
 
         <div className="relative z-20 text-center px-4 sm:px-6 max-w-5xl mx-auto flex flex-col items-center mt-12">
@@ -88,11 +95,9 @@ export default function Home() {
             </Link>
           </div>
           <div className="w-full md:w-1/2">
-            <img 
-              src="/foto-espaco.jpeg" 
-              alt="Casa de Campo no Alentejo" 
-              className="w-full h-[500px] object-cover bg-stone-100 shadow-sm"
-            />
+            <div className="relative w-full h-[500px] bg-stone-100 shadow-sm">
+              <Image src="/foto-espaco.jpeg" alt="Casa de Campo no Alentejo" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
+            </div>
           </div>
         </div>
       </section>
@@ -101,11 +106,9 @@ export default function Home() {
       <section className="py-24 px-6 bg-stone-50 border-t border-stone-200">
         <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row gap-16 items-center">
           <div className="w-full md:w-1/2">
-            <img 
-              src="/foto-piscina.jpeg" 
-              alt="Exterior e Lazer" 
-              className="w-full h-[500px] object-cover bg-stone-200 shadow-sm"
-            />
+            <div className="relative w-full h-[500px] bg-stone-200 shadow-sm">
+              <Image src="/foto-piscina.jpeg" alt="Exterior e Lazer" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
+            </div>
           </div>
           <div className="w-full md:w-1/2 flex flex-col items-start">
             <span className="text-[10px] uppercase tracking-widest text-stone-400 font-medium mb-4">Lazer & Celebrações</span>
@@ -138,11 +141,9 @@ export default function Home() {
             </Link>
           </div>
           <div className="w-full md:w-1/2">
-            <img 
-              src="/foto-regiao.jpg" 
-              alt="Costa Vicentina" 
-              className="w-full h-[500px] object-cover bg-stone-100 shadow-sm"
-            />
+            <div className="relative w-full h-[500px] bg-stone-100 shadow-sm">
+              <Image src="/foto-regiao.jpg" alt="Costa Vicentina" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
+            </div>
           </div>
         </div>
       </section>
