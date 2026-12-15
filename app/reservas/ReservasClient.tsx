@@ -224,7 +224,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [bookingType, setBookingType] = useState("Alojamento Exclusivo");
-  const [language, setLanguage] = useState(locale);
+  const [language, setLanguage] = useState<string>(locale);
   const [guests, setGuests] = useState(2);
 
   // Carregar bloqueios (Supabase + Buffer Limpeza 2 dias)
