@@ -2,10 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { pageMetadata } from "../../../lib/site";
+import EpicoSeal from "../../../components/EpicoSeal";
 
 export const metadata = pageMetadata({
-  title: "Intimate Wedding Venue and Events in the Alentejo | Monte do Pinheirinho",
-  description: "A wedding venue and event space for up to 250 guests in the Alentejo: 6 exclusive hectares near Santiago do Cacém with lawn, porch, private pool and accommodation for up to 12. Pricing by quote, 20 min from Porto Covo.",
+  title: "Wedding Venue for 250 in the Alentejo | Monte do Pinheirinho",
+  description: "Weddings and events for up to 250 guests across 6 exclusive hectares near Santiago do Cacém, with accommodation for 12. Pricing by quote.",
   path: "/en/events",
   locale: "en",
   image: "/foto-piscina.jpeg",
@@ -21,7 +22,7 @@ export default function Eventos() {
           Weddings and celebrations in the countryside
         </span>
         <h1 className="text-[1.65rem] leading-tight md:text-5xl font-light uppercase tracking-[0.12em] md:tracking-widest mb-6 leading-tight">
-          An intimate wedding venue in the Alentejo countryside
+          Weddings and events for up to 250 guests in the Alentejo
         </h1>
         <div className="w-12 h-[1px] bg-[#084063] mx-auto mb-8"></div>
         <p className="text-stone-600 font-light leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
@@ -75,6 +76,10 @@ export default function Eventos() {
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Between countryside and sea:</strong> Porto Covo beaches 20 minutes away and Vila Nova de Milfontes 25 minutes, for the wedding weekend.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Close to Lisbon:</strong> about 1h30 by car to Santiago do Cacém, on the Alentejo coast.</li>
           </ul>
+          <div className="mb-8 md:mb-10 flex flex-col items-center gap-3">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-stone-500">In partnership with Épico Eventos</p>
+            <EpicoSeal locale="en" caption="Monte do Pinheirinho on Épico Eventos" />
+          </div>
           <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
             <Link href="/en/contact" className="px-8 py-3.5 md:px-10 md:py-4 bg-[#084063] text-white text-xs font-medium tracking-[0.2em] uppercase hover:opacity-90 transition-opacity">
               Ask for an event quote

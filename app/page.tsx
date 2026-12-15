@@ -4,8 +4,8 @@ import Image from "next/image";
 import { pageMetadata } from "../lib/site";
 
 export const metadata = pageMetadata({
-  title: "Casa de Férias com Piscina perto de Porto Covo | Monte do Pinheirinho",
-  description: "A casa toda e os 6 hectares, só para o vosso grupo de 10–12 pessoas em 6 hectares, em Santiago do Cacém: turismo rural a 20 min de Porto Covo e 1h30 de Lisboa. Reserva direta desde 550€/noite, casa inteira.",
+  title: "Casa com Piscina perto de Porto Covo | Monte do Pinheirinho",
+  description: "Casa toda e 6 ha só para o vosso grupo de 10–12, em Santiago do Cacém, a 20 min de Porto Covo e 1h30 de Lisboa. Reserva direta desde 550€/noite.",
   path: "/",
   image: "/foto-espaco.jpeg",
   imageAlt: "Casa de campo do Monte do Pinheirinho no Alentejo",

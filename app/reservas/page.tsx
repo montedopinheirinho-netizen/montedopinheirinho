@@ -2,8 +2,8 @@ import { pageMetadata } from "../../lib/site";
 import ReservasClient from "./ReservasClient";
 
 export const metadata = pageMetadata({
-  title: "Reservas Diretas e Preços por Noite | Monte do Pinheirinho, Alentejo",
-  description: "Disponibilidade e preços por noite do Monte do Pinheirinho, casa de campo com piscina privada em Santiago do Cacém para grupos até 12 hóspedes, a 20 minutos de Porto Covo. Faça o seu pedido de reserva direta.",
+  title: "Reserva Direta e Preços | Monte do Pinheirinho",
+  description: "Disponibilidade e preços da casa inteira com piscina privada em Santiago do Cacém, até 12 hóspedes e a 20 min de Porto Covo. Desde 550€/noite.",
   path: "/reservas",
   image: "/foto-piscina.jpeg",
   imageAlt: "Piscina exterior privada do Monte do Pinheirinho",

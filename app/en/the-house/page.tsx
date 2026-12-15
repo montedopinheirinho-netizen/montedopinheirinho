@@ -4,8 +4,8 @@ import Image from "next/image";
 import { pageMetadata } from "../../../lib/site";
 
 export const metadata = pageMetadata({
-  title: "Group Holiday Home with Private Pool in the Alentejo | Monte do Pinheirinho",
-  description: "The house at Monte do Pinheirinho, near Santiago do Cacém: 200 m², 5 bedrooms, 2 bathrooms, living room with fireplace, equipped kitchen, private pool and 6 hectares for groups of up to 12, 20 minutes from Porto Covo.",
+  title: "Group Holiday Home in the Alentejo | Monte do Pinheirinho",
+  description: "200 m², 5 bedrooms, fireplace living room, equipped kitchen, private pool and 6 hectares near Santiago do Cacém, for groups up to 12.",
   path: "/en/the-house",
   locale: "en",
   image: "/sala-comum.jpg",
@@ -124,17 +124,17 @@ export default function OMonte() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4">
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-1.JPG" alt="Corredor da casa de campo do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-2.JPG" alt="Quarto de casal do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-3.JPG" alt="Quarto do Monte do Pinheirinho, Santiago do Cacém" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-4.JPG" alt="Quarto com janela para o campo alentejano" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-5.jpeg" alt="Exterior da casa do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-1.JPG" alt="Hallway of the Monte do Pinheirinho country house" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-2.JPG" alt="Double bedroom at Monte do Pinheirinho, Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-3.JPG" alt="Bedroom at Monte do Pinheirinho near Santiago do Cacém" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-4.JPG" alt="Bedroom with a window over the Alentejo countryside" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-5.jpeg" alt="Exterior of the house at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
             
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-6.jpeg" alt="Alpendre e rede de descanso no Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-7.jpg" alt="Jardim e pinheiros do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-8.jpg" alt="Piscina privada e espreguiçadeiras do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-9.jpg" alt="Pérgola e relvado para celebrações no Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-10.jpg" alt="Alpendre da casa de campo no Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-6.jpeg" alt="Porch and hammock at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-7.jpg" alt="Garden and pine trees at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-8.jpg" alt="Private pool and sun loungers at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-9.jpg" alt="Pergola and lawn for celebrations in the Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-10.jpg" alt="Porch of the country house in the Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
           </div>
         </div>
       </section>

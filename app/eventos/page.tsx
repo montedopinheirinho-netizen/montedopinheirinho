@@ -2,10 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { pageMetadata } from "../../lib/site";
+import EpicoSeal from "../../components/EpicoSeal";
 
 export const metadata = pageMetadata({
-  title: "Casamento Íntimo e Eventos numa Quinta no Alentejo | Monte do Pinheirinho",
-  description: "Espaço para casamentos e eventos até 250 pessoas no Alentejo: 6 hectares exclusivos em Santiago do Cacém, relvado, alpendre, piscina privada e alojamento para até 12 hóspedes. Preço sob orçamento, a 20 min de Porto Covo.",
+  title: "Casamentos até 250 no Alentejo | Monte do Pinheirinho",
+  description: "Casamentos e eventos até 250 pessoas em 6 ha exclusivos em Santiago do Cacém: relvado, alpendre, piscina e alojamento até 12. Preço sob orçamento.",
   path: "/eventos",
   image: "/foto-piscina.jpeg",
   imageAlt: "Piscina e relvado do Monte do Pinheirinho para celebrações",
@@ -20,7 +21,7 @@ export default function Eventos() {
           Casamentos e celebrações no campo
         </span>
         <h1 className="text-[1.65rem] leading-tight md:text-5xl font-light uppercase tracking-[0.12em] md:tracking-widest mb-6 leading-tight">
-          Casamento íntimo e eventos numa quinta do Alentejo
+          Casamentos e eventos até 250 pessoas no Alentejo
         </h1>
         <div className="w-12 h-[1px] bg-[#084063] mx-auto mb-8"></div>
         <p className="text-stone-600 font-light leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
@@ -74,6 +75,10 @@ export default function Eventos() {
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Entre o campo e o mar:</strong> praias de Porto Covo a 20 minutos e Vila Nova de Milfontes a 25 minutos para o fim de semana.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Perto de Lisboa:</strong> cerca de 1h30 de carro até Santiago do Cacém, no Alentejo Litoral.</li>
           </ul>
+          <div className="mb-8 md:mb-10 flex flex-col items-center gap-3">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-stone-500">Em parceria com a Épico Eventos</p>
+            <EpicoSeal locale="pt" caption="Monte do Pinheirinho na Épico Eventos" />
+          </div>
           <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
             <Link href="/contactos" className="px-8 py-3.5 md:px-10 md:py-4 bg-[#084063] text-white text-xs font-medium tracking-[0.2em] uppercase hover:opacity-90 transition-opacity">
               Pedir orçamento para o evento

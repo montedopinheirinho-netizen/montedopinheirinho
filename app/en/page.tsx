@@ -4,8 +4,8 @@ import Image from "next/image";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
-  title: "Holiday Home with Private Pool near Porto Covo, Alentejo | Monte do Pinheirinho",
-  description: "The whole house and grounds, exclusively yours — sleeps 10–12 in 6 hectares near Santiago do Cacém, on the Alentejo coast: 20 min from Porto Covo, 1h30 from Lisbon. Book direct from €550/night for the whole house.",
+  title: "Holiday Home near Porto Covo | Monte do Pinheirinho",
+  description: "The whole house and 6 hectares, exclusively yours for 10–12 guests near Santiago do Cacém: 20 min from Porto Covo. Book direct from €550/night.",
   path: "/en",
   image: "/foto-espaco.jpeg",
   imageAlt: "Monte do Pinheirinho holiday home in the Alentejo countryside",
