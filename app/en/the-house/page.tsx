@@ -61,7 +61,7 @@ export default function OMonte() {
             <ul className="space-y-4 text-stone-600 font-light text-sm md:text-base">
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Five comfortable bedrooms, decorated with care, for families and groups of friends to rest well.</li>
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Flexible rooms with double beds and single beds.</li>
-              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Two full bathrooms (with bidet and shower).</li>
+              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Two full bathrooms (with bidet and shower), heating in every bedroom and a baby cot available.</li>
             </ul>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function OMonte() {
             <span className="text-[10px] md:text-xs uppercase tracking-widest text-stone-600 font-medium mb-4">Getting together</span>
             <h2 className="text-[1.35rem] leading-snug md:text-2xl md:text-3xl font-light uppercase tracking-[0.12em] md:tracking-widest mb-6">Living room with fireplace and equipped kitchen</h2>
             <ul className="space-y-4 text-stone-600 font-light text-sm md:text-base">
-              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>A generous living room with a flat-screen TV and a fireplace for cooler evenings — the heart of the house.</li>
+              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>A generous living room with a flat-screen TV, air conditioning and a fireplace for cooler evenings — the heart of the house.</li>
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Direct access to the outdoor porch, bringing indoor comfort and nature together.</li>
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>A fully equipped kitchen with fridge, coffee machine and all the essential utensils.</li>
             </ul>

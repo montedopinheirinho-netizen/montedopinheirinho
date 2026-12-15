@@ -25,7 +25,7 @@ const faqItems = [
   {
     question: "A piscina é privada?",
     answer:
-      "Sim. A piscina exterior é privada e de uso exclusivo do seu grupo, tal como os 6 hectares de terreno, o relvado e o alpendre.",
+      "Sim. A piscina exterior é privada e de uso exclusivo do seu grupo, tal como os 6 hectares de terreno, o relvado e o alpendre. A piscina não é aquecida.",
   },
   {
     question: "A que distância ficam as praias de Porto Covo e Vila Nova de Milfontes?",
@@ -45,7 +45,7 @@ const faqItems = [
   {
     question: "Servem pequeno-almoço? E animais de estimação?",
     answer:
-      "Não servimos pequeno-almoço nem temos serviço incluído: a cozinha está totalmente equipada para os hóspedes. Se quiserem, podem contratar serviço opcional de empregada, cozinheira e limpeza durante a estadia. Não aceitamos animais de estimação. Temos bicicletas disponíveis para os hóspedes explorarem os trilhos à volta do Monte.",
+      "Não servimos pequeno-almoço nem temos serviço incluído: a cozinha está totalmente equipada para os hóspedes. Se quiserem, podem contratar serviço opcional de empregada, cozinheira e limpeza durante a estadia. Não aceitamos animais de estimação. Temos bicicletas e berço para bebé disponíveis, ar condicionado na sala e aquecimentos em todos os quartos.",
   },
   {
     question: "Quanto custa a estadia e como reservo?",

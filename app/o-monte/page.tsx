@@ -60,7 +60,7 @@ export default function OMonte() {
             <ul className="space-y-4 text-stone-600 font-light text-sm md:text-base">
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Cinco quartos confortáveis, decorados com detalhe e harmonia, para o descanso de famílias e grupos de amigos.</li>
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Divisões versáteis equipadas com camas de casal e camas individuais de apoio.</li>
-              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Duas casas de banho completas (com bidé e chuveiro) para total conveniência.</li>
+              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Duas casas de banho completas (com bidé e chuveiro), aquecimentos em todos os quartos e berço para bebé disponível.</li>
             </ul>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function OMonte() {
             <span className="text-[10px] md:text-xs uppercase tracking-widest text-stone-600 font-medium mb-4">Convívio</span>
             <h2 className="text-[1.35rem] leading-snug md:text-2xl md:text-3xl font-light uppercase tracking-[0.12em] md:tracking-widest mb-6">Sala com lareira e cozinha equipada</h2>
             <ul className="space-y-4 text-stone-600 font-light text-sm md:text-base">
-              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Ampla sala de estar com televisão de ecrã plano e lareira para as noites mais frescas, o verdadeiro coração da casa.</li>
+              <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Ampla sala de estar com televisão de ecrã plano, ar condicionado e lareira para as noites mais frescas, o verdadeiro coração da casa.</li>
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Comunicação direta com o alpendre exterior, unindo o conforto interior à natureza.</li>
               <li className="flex items-start"><span className="text-[#084063] mr-3">•</span>Cozinha totalmente equipada com frigorífico, máquina de café e todos os utensílios essenciais.</li>
             </ul>

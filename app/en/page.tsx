@@ -26,7 +26,7 @@ const faqItems = [
   {
     question: "Is the pool private?",
     answer:
-      "Yes. The outdoor pool is private and for your group only, as are the 6 hectares of grounds, the lawn and the shaded porch.",
+      "Yes. The outdoor pool is private and for your group only, as are the 6 hectares of grounds, the lawn and the shaded porch. The pool is not heated.",
   },
   {
     question: "How far are the beaches of Porto Covo and Vila Nova de Milfontes?",
@@ -46,7 +46,7 @@ const faqItems = [
   {
     question: "Do you serve breakfast? Are pets allowed?",
     answer:
-      "We do not serve breakfast and no service is included: the kitchen is fully equipped for guests to cook. If you wish, you can hire optional housekeeping, a cook and cleaning during your stay. Pets are not allowed. We do have bicycles available for guests to explore the trails around the house.",
+      "We do not serve breakfast and no service is included: the kitchen is fully equipped for guests to cook. If you wish, you can hire optional housekeeping, a cook and cleaning during your stay. Pets are not allowed. We do have bicycles and a baby cot available, air conditioning in the living room and heating in every bedroom.",
   },
   {
     question: "How much does a stay cost, and how do I book?",
