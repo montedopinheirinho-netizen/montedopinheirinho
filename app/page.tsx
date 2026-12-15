@@ -1,5 +1,15 @@
 import Link from "next/link";
 
+import { pageMetadata } from "../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Monte do Pinheirinho | Casa de Campo com Piscina em Santiago do Cacém",
+  description: "Casa de campo exclusiva com 6 hectares, 5 quartos e piscina privada em Santiago do Cacém, Alentejo, para até 12 hóspedes. A 1h30 de Lisboa e 20 minutos da Costa Vicentina. Reserve a sua estadia.",
+  path: "/",
+  image: "/foto-espaco.jpeg",
+  imageAlt: "Casa de campo do Monte do Pinheirinho no Alentejo",
+});
+
 export default function Home() {
   return (
     <div className="flex flex-col w-full bg-white text-[#084063]">
@@ -53,7 +63,7 @@ export default function Home() {
           </div>
           <div>
             <p className="text-xl md:text-2xl font-light mb-1">9.3 / 10</p>
-            <p className="text-[10px] uppercase tracking-widest text-stone-500">Avaliação Soberba</p>
+            <p className="text-[10px] uppercase tracking-widest text-stone-500">Avaliação no Booking.com</p>
           </div>
           <div>
             <p className="text-xl md:text-2xl font-light mb-1">1h30 de Lisboa</p>

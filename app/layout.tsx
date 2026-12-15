@@ -1,26 +1,51 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SITE_NAME, SITE_URL } from "../lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
+// Token de verificação do Google Search Console (opcional).
+// Definir NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION na Vercel quando a
+// propriedade for criada; sem a variável, nenhuma tag é emitida.
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://montedopinheirinho.com'),
+  metadataBase: new URL(SITE_URL),
   title: "Monte do Pinheirinho | Alojamento Local em Santiago do Cacém",
-  description: "Refúgio exclusivo com 6 hectares, 5 quartos e piscina privada em Santiago do Cacém, Alentejo. A 1h15 de Lisboa e 20 min da Costa Vicentina.",
+  description: "Refúgio exclusivo com 6 hectares, 5 quartos e piscina privada em Santiago do Cacém, Alentejo. A 1h30 de Lisboa e 20 min da Costa Vicentina.",
   keywords: ["Alojamento Local Alentejo", "Monte em Santiago do Cacém", "Casas de férias com piscina Alentejo", "Turismo rural Costa Vicentina"],
   openGraph: {
     title: "Monte do Pinheirinho | Alojamento Exclusivo no Alentejo",
     description: "Privacidade absoluta, piscina exterior e conforto contemporâneo a minutos da Costa Vicentina.",
-    url: 'https://montedopinheirinho.com',
-    siteName: 'Monte do Pinheirinho',
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: 'pt_PT',
     type: 'website',
+    images: [
+      {
+        url: '/foto-espaco.jpeg',
+        alt: 'Casa de campo do Monte do Pinheirinho no Alentejo',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Monte do Pinheirinho | Alojamento Exclusivo no Alentejo",
+    description: "Privacidade absoluta, piscina exterior e conforto contemporâneo a minutos da Costa Vicentina.",
+    images: ['/foto-espaco.jpeg'],
+  },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
+};
+
+export const viewport: Viewport = {
+  themeColor: '#084063',
 };
 
 export default function RootLayout({
@@ -32,16 +57,25 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
-    "name": "Monte do Pinheirinho",
-    "image": "https://montedopinheirinho.com/foto-hero.png",
-    "@id": "https://montedopinheirinho.com",
-    "url": "https://montedopinheirinho.com",
-    "telephone": "+351900000000",
+    "name": SITE_NAME,
+    "image": [
+      `${SITE_URL}/foto-espaco.jpeg`,
+      `${SITE_URL}/foto-piscina.jpeg`,
+      `${SITE_URL}/sala-comum.jpg`,
+    ],
+    "@id": `${SITE_URL}/#lodging`,
+    "url": SITE_URL,
+    "telephone": "+351910907432",
+    "email": "montedopinheirinho@gmail.com",
+    "sameAs": [
+      "https://www.instagram.com/montedopinheirinho/",
+      "https://www.facebook.com/montedopinheirinho/",
+    ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Foros do Moinho",
+      "streetAddress": "Foros do Malhão",
       "addressLocality": "Santiago do Cacém",
-      "postalCode": "7540-000",
+      "postalCode": "7540-401",
       "addressCountry": "PT"
     },
     "geo": {
@@ -50,10 +84,23 @@ export default function RootLayout({
       "longitude": -8.5109246
     },
     "priceRange": "€€€",
-    "starRating": {
-      "@type": "Rating",
-      "ratingValue": "9.3"
-    }
+    "numberOfRooms": 5,
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "maxValue": 12
+    },
+    "checkinTime": "14:00",
+    "checkoutTime": "13:00",
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Piscina exterior privada", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "6 hectares de terreno privado", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "5 quartos", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Cozinha totalmente equipada", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Sala de estar com lareira", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Alpendre e relvado para celebrações", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Comodidades para churrascos", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Wi-Fi em toda a propriedade", "value": true }
+    ]
   };
 
   return (
