@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_NAME} — Alojamento Local em Santiago do Cacém`,
     short_name: SITE_NAME,
     description:
-      "Casa de campo exclusiva com 6 hectares, 5 quartos e piscina privada em Santiago do Cacém, Alentejo.",
+      "Casa de campo com piscina privada em Santiago do Cacém, Alentejo, para grupos até 12 hóspedes, a 20 minutos de Porto Covo.",
     start_url: "/",
     display: "standalone",
     background_color: "#fafaf9",
@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: "/icon",
-        sizes: "512x512",
+        sizes: "192x192",
         type: "image/png",
       },
       {

@@ -16,9 +16,9 @@ const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Monte do Pinheirinho | Alojamento Local em Santiago do Cacém",
-  description: "Refúgio exclusivo com 6 hectares, 5 quartos e piscina privada em Santiago do Cacém, Alentejo. A 1h30 de Lisboa e 20 min da Costa Vicentina.",
-  keywords: ["Alojamento Local Alentejo", "Monte em Santiago do Cacém", "Casas de férias com piscina Alentejo", "Turismo rural Costa Vicentina"],
+  title: "Monte do Pinheirinho | Casa de Campo com Piscina em Santiago do Cacém, Alentejo",
+  description: "Casa de férias exclusiva com 6 hectares, 5 quartos e piscina privada em Santiago do Cacém, para grupos até 12 hóspedes. A 1h30 de Lisboa e 20 minutos das praias de Porto Covo.",
+  keywords: ["casa de campo Santiago do Cacém piscina", "turismo rural Santiago do Cacém", "casa inteira grupo 10 pessoas Alentejo", "alojamento Porto Covo piscina", "casa de férias Costa Vicentina", "casamento íntimo Alentejo", "reserva direta casa de campo Alentejo"],
   openGraph: {
     title: "Monte do Pinheirinho | Alojamento Exclusivo no Alentejo",
     description: "Privacidade absoluta, piscina exterior e conforto contemporâneo a minutos da Costa Vicentina.",
@@ -113,7 +113,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased`}>
         <Header />
-        <main className="flex-grow pt-20">
+        <main className="flex-grow pt-14 md:pt-20">
           {children}
         </main>
         <Footer />
