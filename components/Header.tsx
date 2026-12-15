@@ -80,7 +80,7 @@ export default function Header() {
         {/* Logótipo APENAS EM IMAGEM */}
         <Link href={homeHref} className="flex items-center" aria-label={en ? "Monte do Pinheirinho — home" : "Monte do Pinheirinho — início"}>
           <div className="w-16 h-10 md:w-20 md:h-14 relative flex-shrink-0">
-            <Image src="/logo-official.png" alt="Logotipo Monte do Pinheirinho" fill sizes="(min-width: 768px) 80px, 64px" quality={90} loading="eager" className="object-contain" />
+            <Image src="/logo-official.png" alt={en ? "Monte do Pinheirinho logo" : "Logotipo Monte do Pinheirinho"} fill sizes="(min-width: 768px) 80px, 64px" quality={90} loading="eager" className="object-contain" />
           </div>
         </Link>
 

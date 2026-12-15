@@ -2,8 +2,8 @@ import { pageMetadata } from "../../../lib/site";
 import ReservasClient from "../../reservas/ReservasClient";
 
 export const metadata = pageMetadata({
-  title: "Book Direct — Availability and Nightly Rates | Monte do Pinheirinho",
-  description: "Availability and nightly rates for Monte do Pinheirinho, an exclusive holiday home with a private pool near Santiago do Cacém sleeping up to 12, 20 minutes from Porto Covo. Book direct from €550/night.",
+  title: "Book Direct & Nightly Rates | Monte do Pinheirinho",
+  description: "Availability and rates for the whole house with private pool near Santiago do Cacém, sleeping up to 12. Book direct from €550/night.",
   path: "/en/book",
   locale: "en",
   image: "/foto-piscina.jpeg",

@@ -4,8 +4,8 @@ import Image from "next/image";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
-  title: "Casa de Férias para Grupos com Piscina no Alentejo | Monte do Pinheirinho",
-  description: "A casa do Monte do Pinheirinho em Santiago do Cacém: 200 m², 5 quartos, 2 casas de banho, sala com lareira, cozinha equipada, piscina privada e 6 hectares para grupos até 12 hóspedes, a 20 minutos de Porto Covo.",
+  title: "Casa para Grupos no Alentejo | Monte do Pinheirinho",
+  description: "200 m², 5 quartos, sala com lareira, cozinha equipada, piscina privada e 6 ha em Santiago do Cacém, para grupos até 12, a 20 min de Porto Covo.",
   path: "/o-monte",
   image: "/sala-comum.jpg",
   imageAlt: "Sala comum e cozinha do Monte do Pinheirinho",

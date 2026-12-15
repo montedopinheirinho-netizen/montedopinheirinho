@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeFromPath } from "../lib/i18n";
+import EpicoSeal from "./EpicoSeal";
 
 export default function Footer() {
   const pathname = usePathname() ?? "/";
@@ -77,6 +78,11 @@ export default function Footer() {
                 Facebook
               </a>
             </div>
+          </div>
+
+          {/* Selo do parceiro de eventos */}
+          <div className="mt-6 md:mt-8">
+            <EpicoSeal locale={en ? "en" : "pt"} />
           </div>
         </div>
         
