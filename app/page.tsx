@@ -5,7 +5,7 @@ import { pageMetadata } from "../lib/site";
 
 export const metadata = pageMetadata({
   title: "Casa de Férias com Piscina perto de Porto Covo | Monte do Pinheirinho",
-  description: "Casa de campo exclusiva para 10–12 pessoas com piscina privada em 6 hectares, em Santiago do Cacém: turismo rural a 20 min de Porto Covo e 1h30 de Lisboa. Reserva direta desde 550€/noite, casa inteira.",
+  description: "A casa toda e os 6 hectares, só para o vosso grupo de 10–12 pessoas em 6 hectares, em Santiago do Cacém: turismo rural a 20 min de Porto Covo e 1h30 de Lisboa. Reserva direta desde 550€/noite, casa inteira.",
   path: "/",
   image: "/foto-espaco.jpeg",
   imageAlt: "Casa de campo do Monte do Pinheirinho no Alentejo",
@@ -16,6 +16,11 @@ const faqItems = [
     question: "Quantas pessoas podem ficar no Monte do Pinheirinho?",
     answer:
       "A casa tem 5 quartos e 2 casas de banho e recebe grupos até 12 hóspedes: até 10 hóspedes estão incluídos no preço por noite e cada pessoa adicional tem um suplemento de 75€/noite.",
+  },
+  {
+    question: "Alugam quartos ou partes da casa?",
+    answer:
+      "Não. Alugamos sempre a casa toda e o terreno de 6 hectares em exclusivo — nunca quartos nem partes da casa. Durante a vossa estadia, a casa, a piscina e todo o Monte são só para o vosso grupo.",
   },
   {
     question: "A piscina é privada?",
@@ -35,7 +40,12 @@ const faqItems = [
   {
     question: "Quais são os horários de check-in e check-out?",
     answer:
-      "O check-in realiza-se entre as 14:00 e as 19:30 (indique a hora estimada de chegada) e o check-out entre as 11:00 e as 13:00.",
+      "O check-in realiza-se entre as 14:00 e as 19:30, com acolhimento presencial pela nossa equipa (indique a hora estimada de chegada), e o check-out entre as 11:00 e as 13:00.",
+  },
+  {
+    question: "Servem pequeno-almoço? E animais de estimação?",
+    answer:
+      "Não servimos pequeno-almoço nem temos serviço incluído: a cozinha está totalmente equipada para os hóspedes. Se quiserem, podem contratar serviço opcional de empregada, cozinheira e limpeza durante a estadia. Não aceitamos animais de estimação. Temos bicicletas disponíveis para os hóspedes explorarem os trilhos à volta do Monte.",
   },
   {
     question: "Quanto custa a estadia e como reservo?",
@@ -45,7 +55,7 @@ const faqItems = [
   {
     question: "Posso celebrar um casamento ou evento no Monte?",
     answer:
-      "Sim. O relvado, o alpendre e a piscina recebem casamentos, aniversários e eventos de empresa, com alojamento na casa para até 12 hóspedes. Peça um orçamento através dos contactos.",
+      "Sim. O relvado, o alpendre e a piscina recebem casamentos, aniversários e eventos de empresa até 250 pessoas, com alojamento na casa para até 12 hóspedes. O preço é sempre sob orçamento, conforme queiram só o espaço ou um pacote completo — peça o seu através dos contactos.",
   },
 ];
 
@@ -92,7 +102,7 @@ export default function Home() {
           <div className="w-16 h-[1px] bg-white/60 mb-4 md:mb-6"></div>
           
           <h2 className="text-sm sm:text-base md:text-xl text-white/95 font-light tracking-[0.16em] md:tracking-[0.3em] uppercase drop-shadow-md mb-3 md:mb-5 leading-relaxed">
-            Casa de campo exclusiva para 10–12 pessoas com piscina privada
+            A casa toda e os 6 hectares, só para o vosso grupo de 10–12 pessoas
           </h2>
           
           <p className="text-white/85 font-light text-[11px] md:text-xs tracking-[0.14em] md:tracking-widest uppercase mb-8 md:mb-12 leading-relaxed">

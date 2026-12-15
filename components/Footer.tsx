@@ -39,7 +39,7 @@ export default function Footer() {
         legal: "Legal & Apoio",
         terms: "Termos e Condições",
         privacy: "Política de Privacidade",
-        complaints: "{t.complaints}",
+        complaints: "Livro de Reclamações Eletrónico",
         email: "Email Direto",
         phones: "Linhas de Apoio",
         rights: "Todos os direitos reservados.",

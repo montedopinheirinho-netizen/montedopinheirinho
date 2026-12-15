@@ -5,7 +5,7 @@ import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
   title: "Holiday Home with Private Pool near Porto Covo, Alentejo | Monte do Pinheirinho",
-  description: "Exclusive holiday home sleeping 10–12 with a private pool in 6 hectares near Santiago do Cacém, on the Alentejo coast: 20 min from Porto Covo, 1h30 from Lisbon. Book direct from €550/night for the whole house.",
+  description: "The whole house and grounds, exclusively yours — sleeps 10–12 in 6 hectares near Santiago do Cacém, on the Alentejo coast: 20 min from Porto Covo, 1h30 from Lisbon. Book direct from €550/night for the whole house.",
   path: "/en",
   image: "/foto-espaco.jpeg",
   imageAlt: "Monte do Pinheirinho holiday home in the Alentejo countryside",
@@ -17,6 +17,11 @@ const faqItems = [
     question: "How many people can stay at Monte do Pinheirinho?",
     answer:
       "The house has 5 bedrooms and 2 bathrooms and sleeps groups of up to 12 guests: up to 10 guests are included in the nightly rate and each extra guest is €75/night.",
+  },
+  {
+    question: "Do you rent rooms or parts of the house?",
+    answer:
+      "No — we never rent rooms. You always rent the whole house and the 6-hectare grounds exclusively, so during your stay the house, the pool and the entire property are just for your group.",
   },
   {
     question: "Is the pool private?",
@@ -36,7 +41,12 @@ const faqItems = [
   {
     question: "What are the check-in and check-out times?",
     answer:
-      "Check-in is between 2:00 pm and 7:30 pm (please let us know your estimated arrival time) and check-out between 11:00 am and 1:00 pm.",
+      "Check-in is between 2:00 pm and 7:30 pm, with a personal welcome from our team (please let us know your estimated arrival time), and check-out between 11:00 am and 1:00 pm.",
+  },
+  {
+    question: "Do you serve breakfast? Are pets allowed?",
+    answer:
+      "We do not serve breakfast and no service is included: the kitchen is fully equipped for guests to cook. If you wish, you can hire optional housekeeping, a cook and cleaning during your stay. Pets are not allowed. We do have bicycles available for guests to explore the trails around the house.",
   },
   {
     question: "How much does a stay cost, and how do I book?",
@@ -46,7 +56,7 @@ const faqItems = [
   {
     question: "Can we hold a wedding or event at the house?",
     answer:
-      "Yes. The lawn, porch and pool host intimate weddings, birthdays and corporate events, with accommodation in the house for up to 12 guests. Ask us for a quote via the contact page.",
+      "Yes. The lawn, porch and pool host weddings, birthdays and corporate events for up to 250 guests, with accommodation in the house for up to 12. Pricing is always by quote, depending on whether you want the venue only or a complete package — ask us via the contact page.",
   },
 ];
 
@@ -93,7 +103,7 @@ export default function Home() {
           <div className="w-16 h-[1px] bg-white/60 mb-4 md:mb-6"></div>
           
           <h2 className="text-sm sm:text-base md:text-xl text-white/95 font-light tracking-[0.16em] md:tracking-[0.3em] uppercase drop-shadow-md mb-3 md:mb-5 leading-relaxed">
-            Exclusive holiday home sleeping 10–12 with a private pool
+            The whole house and grounds, exclusively yours — sleeps 10–12
           </h2>
           
           <p className="text-white/85 font-light text-[11px] md:text-xs tracking-[0.14em] md:tracking-widest uppercase mb-8 md:mb-12 leading-relaxed">

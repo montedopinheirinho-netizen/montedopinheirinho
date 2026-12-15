@@ -5,7 +5,7 @@ import { pageMetadata } from "../../../lib/site";
 
 export const metadata = pageMetadata({
   title: "Intimate Wedding Venue and Events in the Alentejo | Monte do Pinheirinho",
-  description: "An intimate wedding venue and event space in the Alentejo: 6 exclusive hectares near Santiago do Cacém with lawn, porch, private pool and accommodation for up to 12 guests, 20 minutes from Porto Covo and 1h30 from Lisbon.",
+  description: "A wedding venue and event space for up to 250 guests in the Alentejo: 6 exclusive hectares near Santiago do Cacém with lawn, porch, private pool and accommodation for up to 12. Pricing by quote, 20 min from Porto Covo.",
   path: "/en/events",
   locale: "en",
   image: "/foto-piscina.jpeg",
@@ -25,7 +25,7 @@ export default function Eventos() {
         </h1>
         <div className="w-12 h-[1px] bg-[#084063] mx-auto mb-8"></div>
         <p className="text-stone-600 font-light leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
-          Six hectares of complete privacy near Santiago do Cacém, with a lawn, shaded porch and private pool: the setting for intimate weddings, birthdays and corporate events away from the city, 20 minutes from Porto Covo beaches and 1h30 from Lisbon.
+          Six hectares of complete privacy near Santiago do Cacém, with a lawn, shaded porch and private pool: the setting for weddings, birthdays and corporate events for up to 250 guests, away from the city, 20 minutes from Porto Covo beaches and 1h30 from Lisbon. Pricing is always by quote — venue only or a complete package, as you prefer.
         </p>
       </section>
 
@@ -70,7 +70,7 @@ export default function Eventos() {
             Why celebrate at Monte do Pinheirinho
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-left mb-8 md:mb-12">
-            <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Complete exclusivity:</strong> 6 hectares just for your event, with no other guests and no neighbours nearby.</li>
+            <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Complete exclusivity:</strong> the whole house and 6 hectares just for your event, for up to 250 guests, with no other guests and no neighbours nearby. Pricing by quote.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Stay on site:</strong> a 5-bedroom house sleeping up to 12, ideal for the couple, family or team.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Between countryside and sea:</strong> Porto Covo beaches 20 minutes away and Vila Nova de Milfontes 25 minutes, for the wedding weekend.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Close to Lisbon:</strong> about 1h30 by car to Santiago do Cacém, on the Alentejo coast.</li>

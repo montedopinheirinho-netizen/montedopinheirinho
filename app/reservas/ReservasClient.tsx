@@ -88,9 +88,9 @@ interface ReservasClientProps {
 
 const STRINGS = {
   pt: {
-    title: "{t.title}",
+    title: "Disponibilidade e preços por noite",
     intro:
-      "{t.intro}",
+      "Reserva direta, sem comissões: a casa toda e os 6 hectares em exclusivo para o vosso grupo de 10–12 pessoas, com piscina privada, desde 550€/noite. Nunca alugamos quartos. Escolha as datas no calendário e simule o valor da estadia.",
     capacityTitle: "Capacidade & Suplementos",
     capacity: <>Incluído para até <strong>10 hóspedes</strong>. Máximo de <strong>12 hóspedes</strong> (+75€/noite por pessoa adicional).</>,
     discountsTitle: "Descontos de Estadia",
@@ -151,7 +151,7 @@ const STRINGS = {
   en: {
     title: "Availability and nightly rates",
     intro:
-      "Book direct, with no booking fees: an exclusive holiday home sleeping 10–12 with a private pool, from €550/night for the whole house. Pick your dates on the calendar to see the total for your stay.",
+      "Book direct, with no booking fees: the whole house and 6 hectares exclusively for your group of 10–12, with a private pool, from €550/night. We never rent rooms. Pick your dates on the calendar to see the total for your stay.",
     capacityTitle: "Capacity & supplements",
     capacity: <>Included for up to <strong>10 guests</strong>. Maximum <strong>12 guests</strong> (+€75/night per extra guest).</>,
     discountsTitle: "Long-stay discounts",

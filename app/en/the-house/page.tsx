@@ -92,12 +92,12 @@ export default function OMonte() {
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Pool and outdoors</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Private outdoor pool, a wide lawn for games, a shaded porch, barbecue facilities and quiet corners under the pines.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">Private outdoor pool, a wide lawn for games, a shaded porch, barbecue facilities, bicycles for guests and quiet corners under the pines. The whole house and 6 hectares are always just for your group — we never rent rooms.</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Wi-Fi throughout the house</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Wi-Fi across the property, for remote work or simply sharing the moment.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">Wi-Fi across the property and a fully equipped kitchen for guests to cook. No service is included, but optional housekeeping, a cook and cleaning can be hired during your stay.</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>

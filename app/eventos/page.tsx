@@ -5,7 +5,7 @@ import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
   title: "Casamento Íntimo e Eventos numa Quinta no Alentejo | Monte do Pinheirinho",
-  description: "Espaço para casamentos, aniversários e eventos de empresa no Alentejo: 6 hectares exclusivos em Santiago do Cacém, relvado, alpendre, piscina privada e alojamento para até 12 hóspedes, a 20 minutos de Porto Covo e 1h30 de Lisboa.",
+  description: "Espaço para casamentos e eventos até 250 pessoas no Alentejo: 6 hectares exclusivos em Santiago do Cacém, relvado, alpendre, piscina privada e alojamento para até 12 hóspedes. Preço sob orçamento, a 20 min de Porto Covo.",
   path: "/eventos",
   image: "/foto-piscina.jpeg",
   imageAlt: "Piscina e relvado do Monte do Pinheirinho para celebrações",
@@ -24,7 +24,7 @@ export default function Eventos() {
         </h1>
         <div className="w-12 h-[1px] bg-[#084063] mx-auto mb-8"></div>
         <p className="text-stone-600 font-light leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
-          Seis hectares de privacidade absoluta em Santiago do Cacém, com relvado, alpendre e piscina privada: o cenário para casamentos, aniversários e eventos de empresa longe da agitação urbana, a 20 minutos das praias de Porto Covo e a 1h30 de Lisboa.
+          Seis hectares de privacidade absoluta em Santiago do Cacém, com relvado, alpendre e piscina privada: o cenário para casamentos, aniversários e eventos de empresa até 250 pessoas, longe da agitação urbana, a 20 minutos das praias de Porto Covo e a 1h30 de Lisboa. O preço é sempre sob orçamento — só o espaço ou pacote completo, conforme o que procuram.
         </p>
       </section>
 
@@ -69,7 +69,7 @@ export default function Eventos() {
             Porquê celebrar no Monte do Pinheirinho
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 text-left mb-8 md:mb-12">
-            <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Exclusividade total:</strong> 6 hectares só para o seu evento, sem outros hóspedes nem vizinhos por perto.</li>
+            <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Exclusividade total:</strong> a casa toda e os 6 hectares só para o seu evento, até 250 pessoas, sem outros hóspedes nem vizinhos por perto. Preço sob orçamento.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Alojamento no local:</strong> casa com 5 quartos para até 12 hóspedes, ideal para noivos, família ou equipa.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Entre o campo e o mar:</strong> praias de Porto Covo a 20 minutos e Vila Nova de Milfontes a 25 minutos para o fim de semana.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Perto de Lisboa:</strong> cerca de 1h30 de carro até Santiago do Cacém, no Alentejo Litoral.</li>

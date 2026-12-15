@@ -7,7 +7,7 @@ const STRINGS = {
   pt: {
     title: "Contactos e como chegar",
     intro:
-      "{t.intro}",
+      "Casa de campo em Foros do Malhão, Santiago do Cacém — a 15 minutos da vila, 20 minutos das praias de Porto Covo, 25 de Vila Nova de Milfontes e cerca de 1h30 de Lisboa. Fale connosco para estadias, casamentos e eventos.",
     address: "Morada",
     emailPhones: "Email e telefones",
     formTitle: "Envie uma mensagem",
@@ -16,7 +16,7 @@ const STRINGS = {
     guests: "Hóspedes (Máx 12)",
     message: "Mensagem *",
     consent:
-      "{t.consent}",
+      "Autorizo o tratamento dos meus dados para efeitos de resposta ao meu pedido de contacto, de acordo com o RGPD.",
     sending: "A Enviar...",
     send: "Enviar Pedido",
     success: "Mensagem enviada com sucesso. Verifique o seu email e entraremos em contacto brevemente.",

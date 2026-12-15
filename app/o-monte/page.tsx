@@ -91,12 +91,12 @@ export default function OMonte() {
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Piscina e ar livre</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Piscina exterior privada, relvado espaçoso para jogos, alpendre, comodidades para churrascos e zonas de descanso à sombra dos pinheiros.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">Piscina exterior privada, relvado espaçoso para jogos, alpendre, comodidades para churrascos, bicicletas para os hóspedes e zonas de descanso à sombra dos pinheiros. A casa toda e os 6 hectares são sempre só para o vosso grupo — nunca alugamos quartos.</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Wi-Fi em toda a casa</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Acesso Wi-Fi em toda a propriedade, permitindo total conforto para trabalho remoto ou partilha de momentos.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">Acesso Wi-Fi em toda a propriedade e cozinha totalmente equipada para os hóspedes. Sem serviço incluído, mas com serviço opcional de empregada, cozinheira e limpeza contratável durante a estadia.</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
