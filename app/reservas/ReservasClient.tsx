@@ -14,14 +14,16 @@ function CustomSelect({
   options, 
   value, 
   onChange, 
-  label, 
-  name 
-}: { 
-  options: Option[], 
-  value: string, 
-  onChange: (val: string) => void, 
-  label: string, 
-  name: string 
+  label,
+  name,
+  placeholder = "Selecione uma opção..."
+}: {
+  options: Option[],
+  value: string,
+  onChange: (val: string) => void,
+  label: string,
+  name: string,
+  placeholder?: string
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null);
@@ -47,7 +49,7 @@ function CustomSelect({
         onClick={() => setIsOpen(!isOpen)}
         className="w-full px-4 py-3 border border-stone-200 bg-white text-stone-700 text-sm sm:text-base cursor-pointer flex justify-between items-center transition-colors hover:border-[#084063]"
       >
-        <span className="truncate pr-4">{selectedOption ? selectedOption.label : "Selecione uma opção..."}</span>
+        <span className="truncate pr-4">{selectedOption ? selectedOption.label : placeholder}</span>
         <svg className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
         </svg>
@@ -80,9 +82,137 @@ interface ReservasClientProps {
   initialMonth: number;
   /** Data de hoje em Europe/Lisbon (AAAA-MM-DD), calculada no servidor. */
   initialToday: string;
+  /** Língua da interface; a lógica e os preços são os mesmos. */
+  locale?: "pt" | "en";
 }
 
-export default function ReservasClient({ initialYear, initialMonth, initialToday }: ReservasClientProps) {
+const STRINGS = {
+  pt: {
+    title: "Disponibilidade e preços por noite",
+    intro:
+      "Reserva direta, sem comissões: a casa toda e os 6 hectares em exclusivo para o vosso grupo de 10–12 pessoas, com piscina privada, desde 550€/noite. Nunca alugamos quartos. Escolha as datas no calendário e simule o valor da estadia.",
+    capacityTitle: "Capacidade & Suplementos",
+    capacity: <>Incluído para até <strong>10 hóspedes</strong>. Máximo de <strong>12 hóspedes</strong> (+75€/noite por pessoa adicional).</>,
+    discountsTitle: "Descontos de Estadia",
+    discounts: <>• <strong>15% de desconto</strong> em 7+ noites.<br />• <strong>25% de desconto</strong> em estadias mensais (30+ noites).</>,
+    rulesTitle: "Regras de Reserva",
+    rules: "Época base: min. 2 noites | Maio/Junho: min. 3 | Julho: min. 4 | Agosto: min. 5 | Natal: min. 3 noites.",
+    previous: "Anterior",
+    next: "Seguinte",
+    available: "Disponível",
+    occupied: "Ocupado",
+    selected: "Selecionado",
+    guests: "Nº Hóspedes (Máx. 12) *",
+    bookingType: "Tipologia de Reserva / Evento *",
+    typeStay: "Alojamento Exclusivo (Estadia Rural)",
+    typeCorporate: "Evento Corporativo / Team Building",
+    typeWedding: "Casamento ou Celebração Privada",
+    typeRetreat: "Retiro ou Produção Fotográfica",
+    summary: "Resumo da Estadia",
+    nights: "noites",
+    guestsWord: "hóspedes",
+    includesExtra: "Inclui",
+    extraGuests: "hóspedes extra",
+    discountApplied: "Desconto aplicado",
+    monthlyStay: "Estadia Mensal",
+    weeklyStay: "Estadia Semanal",
+    estimated: "Valor Estimado",
+    fullName: "Nome Completo *",
+    phone: "Telemóvel *",
+    language: "Idioma / Language *",
+    notes: "Detalhes e Pedidos Especiais",
+    notesPlaceholder: "Indique eventuais pedidos especiais...",
+    terms: "Termos e Condições",
+    privacy: "Política de Privacidade",
+    consentBefore: "Li e aceito os ",
+    consentMiddle: " e a ",
+    consentAfter: ", e autorizo o tratamento dos meus dados para efeitos de gestão da reserva.",
+    processing: "A Processar...",
+    bookNow: "Reservar de Imediato (Pagar Sinal)",
+    askInfo: "Pedir Apenas Informações",
+    select: "Selecione uma opção...",
+    formError: "Erro ao processar o formulário. Tente novamente.",
+    successBook:
+      "Reserva iniciada com sucesso! Verifique o seu email para consultar os dados de pagamento (prazo de 24h).",
+    successInfo: "Pedido de informações enviado com sucesso. Entraremos em contacto brevemente.",
+    acceptTerms: "Por favor, aceite os Termos e a Política de Privacidade para continuar.",
+    selectDates: "Por favor, selecione as datas de check-in e check-out.",
+    minStay: (n: number) => `Para o período selecionado, a estadia mínima exigida é de ${n} noites.`,
+    maxGuests: "A capacidade máxima da propriedade é de 12 hóspedes.",
+    submitError: "Não foi possível processar o pedido. Tente novamente.",
+    emailDelay: "Pedido registado, mas houve um atraso no envio do email.",
+    minStayAlert: (n: number) =>
+      `As regras exigem um mínimo de ${n} noites para esta data. Modifique o check-out ou escolha outro check-in.`,
+    months: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+    weekdays: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    termsHref: "/termos",
+    privacyHref: "/privacidade",
+  },
+  en: {
+    title: "Availability and nightly rates",
+    intro:
+      "Book direct, with no booking fees: the whole house and 6 hectares exclusively for your group of 10–12, with a private pool, from €550/night. We never rent rooms. Pick your dates on the calendar to see the total for your stay.",
+    capacityTitle: "Capacity & supplements",
+    capacity: <>Included for up to <strong>10 guests</strong>. Maximum <strong>12 guests</strong> (+€75/night per extra guest).</>,
+    discountsTitle: "Long-stay discounts",
+    discounts: <>• <strong>15% off</strong> stays of 7+ nights.<br />• <strong>25% off</strong> monthly stays (30+ nights).</>,
+    rulesTitle: "Booking rules",
+    rules: "Low season: min. 2 nights | May/June: min. 3 | July: min. 4 | August: min. 5 | Christmas: min. 3 nights.",
+    previous: "Previous",
+    next: "Next",
+    available: "Available",
+    occupied: "Booked",
+    selected: "Selected",
+    guests: "Guests (max. 12) *",
+    bookingType: "Booking / event type *",
+    typeStay: "Exclusive holiday home (whole house)",
+    typeCorporate: "Corporate event / team building",
+    typeWedding: "Wedding or private celebration",
+    typeRetreat: "Retreat or photo shoot",
+    summary: "Stay summary",
+    nights: "nights",
+    guestsWord: "guests",
+    includesExtra: "Includes",
+    extraGuests: "extra guests",
+    discountApplied: "Discount applied",
+    monthlyStay: "Monthly stay",
+    weeklyStay: "Weekly stay",
+    estimated: "Estimated total",
+    fullName: "Full name *",
+    phone: "Mobile phone *",
+    language: "Language / Idioma *",
+    notes: "Details and special requests",
+    notesPlaceholder: "Tell us about any special requests...",
+    terms: "Terms & conditions",
+    privacy: "Privacy policy",
+    consentBefore: "I have read and accept the ",
+    consentMiddle: " and the ",
+    consentAfter: ", and I authorise the processing of my data to manage this booking.",
+    processing: "Processing...",
+    bookNow: "Book now (pay deposit)",
+    askInfo: "Request information only",
+    select: "Select an option...",
+    formError: "Something went wrong with the form. Please try again.",
+    successBook:
+      "Booking started successfully! Please check your email for the payment details (within 24h).",
+    successInfo: "Your enquiry has been sent successfully. We will be in touch shortly.",
+    acceptTerms: "Please accept the terms and privacy policy to continue.",
+    selectDates: "Please select your check-in and check-out dates.",
+    minStay: (n: number) => `For the selected dates, the minimum stay is ${n} nights.`,
+    maxGuests: "The house sleeps a maximum of 12 guests.",
+    submitError: "We could not process your request. Please try again.",
+    emailDelay: "Request saved, but the confirmation email was delayed.",
+    minStayAlert: (n: number) =>
+      `A minimum stay of ${n} nights applies to these dates. Please change the check-out date or choose another check-in.`,
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    termsHref: "/en/terms",
+    privacyHref: "/en/privacy",
+  },
+};
+
+export default function ReservasClient({ initialYear, initialMonth, initialToday, locale = "pt" }: ReservasClientProps) {
+  const t = STRINGS[locale];
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: "success" | "error" | null; text: string }>({ type: null, text: "" });
   
@@ -94,7 +224,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [bookingType, setBookingType] = useState("Alojamento Exclusivo");
-  const [language, setLanguage] = useState("pt");
+  const [language, setLanguage] = useState<string>(locale);
   const [guests, setGuests] = useState(2);
 
   // Carregar bloqueios (Supabase + Buffer Limpeza 2 dias)
@@ -189,7 +319,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
 
     const form = e.currentTarget.form;
     if (!form) {
-      setStatus({ type: "error", text: "Erro ao processar o formulário. Tente novamente." });
+      setStatus({ type: "error", text: t.formError });
       setIsSubmitting(false);
       return;
     }
@@ -199,9 +329,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
     // 1. O TIPO DE DEFESA HONEYPOT
     const honeypot = formData.get("website");
     if (honeypot) {
-      const successText = actionType === 'reservar' 
-        ? "Reserva iniciada com sucesso! Verifique o seu email para consultar os dados de pagamento (prazo de 24h)." 
-        : "Pedido de informações enviado com sucesso. Entraremos em contacto brevemente.";
+      const successText = actionType === 'reservar' ? t.successBook : t.successInfo;
       setStatus({ type: "success", text: successText });
       form.reset();
       setIsSubmitting(false);
@@ -214,9 +342,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
     // 2. VALIDAÇÃO LÓGICA (Anti-Gibberish Spam)
     const isGibberish = (text: string) => text && text.length > 15 && !text.includes(" ");
     if (isGibberish(name) || isGibberish(notes)) {
-      const successText = actionType === 'reservar' 
-        ? "Reserva iniciada com sucesso! Verifique o seu email para consultar os dados de pagamento (prazo de 24h)." 
-        : "Pedido de informações enviado com sucesso. Entraremos em contacto brevemente.";
+      const successText = actionType === 'reservar' ? t.successBook : t.successInfo;
       setStatus({ type: "success", text: successText });
       form.reset();
       setIsSubmitting(false);
@@ -224,25 +350,25 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
     }
 
     if (!formData.get("rgpd")) {
-      setStatus({ type: "error", text: "Por favor, aceite os Termos e a Política de Privacidade para continuar." });
+      setStatus({ type: "error", text: t.acceptTerms });
       setIsSubmitting(false);
       return;
     }
 
     if (bookingType === "Alojamento Exclusivo" && (!checkIn || !checkOut || checkIn >= checkOut)) {
-      setStatus({ type: "error", text: "Por favor, selecione as datas de check-in e check-out." });
+      setStatus({ type: "error", text: t.selectDates });
       setIsSubmitting(false);
       return;
     }
 
     if (bookingType === "Alojamento Exclusivo" && totalNights < requiredMinStay) {
-      setStatus({ type: "error", text: `Para o período selecionado, a estadia mínima exigida é de ${requiredMinStay} noites.` });
+      setStatus({ type: "error", text: t.minStay(requiredMinStay) });
       setIsSubmitting(false);
       return;
     }
 
     if (guests > 12) {
-      setStatus({ type: "error", text: "A capacidade máxima da propriedade é de 12 hóspedes." });
+      setStatus({ type: "error", text: t.maxGuests });
       setIsSubmitting(false);
       return;
     }
@@ -265,7 +391,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
     const { error } = await supabase.from("booking_requests").insert([bookingData]);
 
     if (error) {
-      setStatus({ type: "error", text: "Não foi possível processar o pedido. Tente novamente." });
+      setStatus({ type: "error", text: t.submitError });
       setIsSubmitting(false);
       return;
     } 
@@ -277,9 +403,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
         body: JSON.stringify({ ...bookingData, totalPrice, discountPercent, extraGuestsFee, totalNights }),
       });
       
-      const successText = actionType === 'reservar' 
-        ? "Reserva iniciada com sucesso! Verifique o seu email para consultar os dados de pagamento (prazo de 24h)." 
-        : "Pedido de informações enviado com sucesso. Entraremos em contacto brevemente.";
+      const successText = actionType === 'reservar' ? t.successBook : t.successInfo;
 
       setStatus({ type: "success", text: successText });
       form.reset();
@@ -287,7 +411,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
       setCheckOut("");
       setGuests(2);
     } catch (err) {
-      setStatus({ type: "error", text: "Pedido registado, mas houve um atraso no envio do email." });
+      setStatus({ type: "error", text: t.emailDelay });
     }
 
     setIsSubmitting(false);
@@ -299,10 +423,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const todayStr = initialToday;
 
-  const monthNames = [
-    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
-  ];
+  const monthNames = t.months;
 
   const handleDateClick = (dateStr: string) => {
     if (occupiedDates.includes(dateStr) || dateStr < todayStr) return;
@@ -321,7 +442,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
         if (diffDays < rule.minStay) {
-          alert(`As regras exigem um mínimo de ${rule.minStay} noites para esta data. Modifique o check-out ou escolha outro check-in.`);
+          alert(t.minStayAlert(rule.minStay));
           return;
         }
 
@@ -331,36 +452,36 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   };
 
   return (
-    <div className="flex flex-col w-full bg-stone-50 min-h-screen pt-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-16 w-full">
-        <div className="text-center mb-10">
-          <h1 className="text-2xl md:text-3xl font-light uppercase tracking-widest text-[#084063] mb-3">
-            Disponibilidade & Tarifas
+    <div className="flex flex-col w-full bg-stone-50 min-h-screen">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-14 w-full">
+        <div className="text-center mb-6 md:mb-10">
+          <h1 className="text-[1.35rem] leading-snug md:text-2xl md:text-3xl font-light uppercase tracking-[0.12em] md:tracking-widest text-[#084063] mb-3">
+            {t.title}
           </h1>
-          <p className="text-stone-500 font-light text-xs sm:text-sm tracking-wide max-w-xl mx-auto">
-            Consulte o calendário em tempo real, simule a sua estadia e faça a sua reserva com total clareza e transparência.
+          <p className="text-stone-600 font-light text-xs sm:text-sm tracking-wide max-w-xl mx-auto">
+            {t.intro}
           </p>
         </div>
 
         {/* CAIXA DE REGRAS VISÍVEIS */}
-        <div className="bg-white p-6 border border-stone-200 mb-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-stone-600 font-light shadow-xs">
+        <div className="bg-white p-4 sm:p-6 border border-stone-200 mb-5 md:mb-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-xs text-stone-600 font-light shadow-xs">
           <div className="border-b md:border-b-0 md:border-r border-stone-100 pb-4 md:pb-0 md:pr-4">
-            <p className="font-medium uppercase tracking-widest text-[#084063] mb-1">Capacidade & Suplementos</p>
-            <p>Incluído para até <strong>10 hóspedes</strong>. Máximo de <strong>12 hóspedes</strong> (+75€/noite por pessoa adicional).</p>
+            <p className="font-medium uppercase tracking-widest text-[#084063] mb-1">{t.capacityTitle}</p>
+            <p>{t.capacity}</p>
           </div>
           <div className="border-b md:border-b-0 md:border-r border-stone-100 pb-4 md:pb-0 md:pr-4">
-            <p className="font-medium uppercase tracking-widest text-[#084063] mb-1">Descontos de Estadia</p>
-            <p>• <strong>15% de desconto</strong> em 7+ noites.<br />• <strong>25% de desconto</strong> em estadias mensais (30+ noites).</p>
+            <p className="font-medium uppercase tracking-widest text-[#084063] mb-1">{t.discountsTitle}</p>
+            <p>{t.discounts}</p>
           </div>
           <div>
-            <p className="font-medium uppercase tracking-widest text-[#084063] mb-1">Regras de Reserva</p>
-            <p>Época base: min. 2 noites | Maio/Junho: min. 3 | Julho: min. 4 | Agosto: min. 5 | Natal: min. 3 noites.</p>
+            <p className="font-medium uppercase tracking-widest text-[#084063] mb-1">{t.rulesTitle}</p>
+            <p>{t.rules}</p>
           </div>
         </div>
 
         {/* CALENDÁRIO VISUAL OTIMIZADO MOBILE */}
-        <div className="bg-white p-4 sm:p-8 md:p-10 shadow-sm border border-stone-200 mb-12">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
+        <div className="bg-white p-3 sm:p-8 md:p-10 shadow-sm border border-stone-200 mb-5 md:mb-10">
+          <div className="flex flex-row justify-between items-center gap-3 mb-4 md:mb-8">
             <h2 className="text-base sm:text-lg font-light uppercase tracking-wider text-[#084063]">
               {monthNames[month]} {year}
             </h2>
@@ -368,28 +489,28 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
               <button 
                 type="button" 
                 onClick={() => setCurrentMonth(new Date(year, month - 1, 1))}
-                className="flex-1 sm:flex-none px-4 py-2 border border-stone-200 text-xs uppercase tracking-widest hover:bg-stone-50 transition-colors"
+                className="min-h-11 px-3 sm:px-4 py-2 border border-stone-200 text-[11px] sm:text-xs uppercase tracking-widest hover:bg-stone-50 transition-colors"
               >
-                Anterior
+                {t.previous}
               </button>
               <button 
                 type="button" 
                 onClick={() => setCurrentMonth(new Date(year, month + 1, 1))}
-                className="flex-1 sm:flex-none px-4 py-2 border border-stone-200 text-xs uppercase tracking-widest hover:bg-stone-50 transition-colors"
+                className="min-h-11 px-3 sm:px-4 py-2 border border-stone-200 text-[11px] sm:text-xs uppercase tracking-widest hover:bg-stone-50 transition-colors"
               >
-                Seguinte
+                {t.next}
               </button>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4 sm:gap-6 mb-6 text-xs text-stone-500 font-light justify-center sm:justify-start">
-            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-white border border-stone-300"></span> Disponível</div>
-            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-red-500"></span> Ocupado</div>
-            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-[#084063]"></span> Selecionado</div>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-6 mb-4 md:mb-6 text-xs text-stone-600 font-light justify-center sm:justify-start">
+            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-white border border-stone-300"></span> {t.available}</div>
+            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-red-500"></span> {t.occupied}</div>
+            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-[#084063]"></span> {t.selected}</div>
           </div>
 
-          <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] sm:text-xs uppercase tracking-widest text-stone-400 font-medium mb-3">
-            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] sm:text-xs uppercase tracking-widest text-stone-600 font-medium mb-3">
+            {t.weekdays.map((day) => (<div key={day}>{day}</div>))}
           </div>
 
           <div className="grid grid-cols-7 gap-1 sm:gap-2">
@@ -410,7 +531,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
 
               let bgColor = "bg-white text-[#084063] border-stone-200 hover:border-[#084063]";
               if (isPast || isOccupied) {
-                bgColor = isOccupied ? "bg-red-500 text-white border-red-500 cursor-not-allowed opacity-90" : "bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed";
+                bgColor = isOccupied ? "bg-red-500 text-white border-red-500 cursor-not-allowed opacity-90" : "bg-stone-100 text-stone-600 border-stone-200 cursor-not-allowed";
               } else if (isSelected) {
                 bgColor = "bg-[#084063] text-white border-[#084063] font-medium";
               } else if (isInRange) {
@@ -438,16 +559,16 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
         </div>
 
         {/* FORMULÁRIO RESPONSIVO COM DROPDOWNS CUSTOMIZADOS */}
-        <div className="bg-white p-6 sm:p-8 md:p-12 shadow-sm border border-stone-200 relative">
+        <div className="bg-white p-4 sm:p-8 md:p-12 shadow-sm border border-stone-200 relative">
           
           {/* HONEYPOT FIELD NO FORMULÁRIO GERAL (Impede submissão pelo enter se focado) */}
-          <form className="space-y-6 sm:space-y-8">
+          <form className="space-y-5 sm:space-y-8">
             <div className="absolute opacity-0 -z-50 h-0 w-0 overflow-hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 sm:pb-8 border-b border-stone-100">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-6 pb-5 sm:pb-8 border-b border-stone-100">
               <div>
                 <label className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">Check-in *</label>
                 <input 
@@ -468,8 +589,8 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
                   className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] bg-white text-stone-600 text-sm sm:text-base rounded-none" 
                 />
               </div>
-              <div>
-                <label htmlFor="guests" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">Nº Hóspedes (Máx. 12) *</label>
+              <div className="col-span-2 sm:col-span-1">
+                <label htmlFor="guests" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.guests}</label>
                 <input 
                   required 
                   type="number" 
@@ -482,19 +603,20 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 sm:pb-8 border-b border-stone-100">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 pb-5 sm:pb-8 border-b border-stone-100">
               
               <div className="md:col-span-2 relative z-20">
                 <CustomSelect 
-                  label="Tipologia de Reserva / Evento *"
+                  label={t.bookingType}
+                  placeholder={t.select}
                   name="booking_type"
                   value={bookingType}
                   onChange={setBookingType}
                   options={[
-                    { value: "Alojamento Exclusivo", label: "Alojamento Exclusivo (Estadia Rural)" },
-                    { value: "Evento Corporativo / Team Building", label: "Evento Corporativo / Team Building" },
-                    { value: "Casamento ou Celebração Privada", label: "Casamento ou Celebração Privada" },
-                    { value: "Retiro ou Produção Fotográfica", label: "Retiro ou Produção Fotográfica" }
+                    { value: "Alojamento Exclusivo", label: t.typeStay },
+                    { value: "Evento Corporativo / Team Building", label: t.typeCorporate },
+                    { value: "Casamento ou Celebração Privada", label: t.typeWedding },
+                    { value: "Retiro ou Produção Fotográfica", label: t.typeRetreat }
                   ]}
                 />
               </div>
@@ -503,25 +625,25 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
               {bookingType === "Alojamento Exclusivo" && checkIn && checkOut && checkIn < checkOut && (
                 <div className="md:col-span-2 bg-stone-50 p-5 sm:p-6 border border-stone-200 flex flex-col sm:flex-row justify-between items-center gap-4 relative z-0">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-stone-500 mb-1">Resumo da Estadia</p>
+                    <p className="text-xs uppercase tracking-widest text-stone-600 mb-1">{t.summary}</p>
                     <p className="text-sm font-medium text-[#084063]">
-                      {totalNights} noites ({guests} hóspedes {extraGuests > 0 ? `• Inclui ${extraGuests} hóspedes extra` : ""})
+                      {totalNights} {t.nights} ({guests} {t.guestsWord} {extraGuests > 0 ? `• ${t.includesExtra} ${extraGuests} ${t.extraGuests}` : ""})
                     </p>
                     {discountPercent > 0 && (
                       <p className="text-xs text-green-700 font-medium mt-1">
-                        ✨ Desconto aplicado: {discountPercent}% ({totalNights >= 30 ? "Estadia Mensal" : "Estadia Semanal"})
+                        ✨ {t.discountApplied}: {discountPercent}% ({totalNights >= 30 ? t.monthlyStay : t.weeklyStay})
                       </p>
                     )}
                   </div>
                   <div className="text-right w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-200">
-                    <p className="text-xs uppercase tracking-widest text-stone-500 mb-1">Valor Estimado</p>
+                    <p className="text-xs uppercase tracking-widest text-stone-600 mb-1">{t.estimated}</p>
                     <p className="text-2xl font-light text-[#084063]">{totalPrice}€</p>
                   </div>
                 </div>
               )}
 
               <div className="relative z-0">
-                <label htmlFor="name" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">Nome Completo *</label>
+                <label htmlFor="name" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.fullName}</label>
                 <input required type="text" id="name" name="name" className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
               </div>
               <div className="relative z-0">
@@ -529,13 +651,14 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
                 <input required type="email" id="email" name="email" className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
               </div>
               <div className="relative z-0">
-                <label htmlFor="phone" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">Telemóvel *</label>
+                <label htmlFor="phone" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.phone}</label>
                 <input required type="tel" id="phone" name="phone" className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
               </div>
               
               <div className="relative z-10">
                 <CustomSelect 
-                  label="Idioma / Language *"
+                  label={t.language}
+                  placeholder={t.select}
                   name="language"
                   value={language}
                   onChange={setLanguage}
@@ -547,15 +670,15 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
               </div>
 
               <div className="md:col-span-2 relative z-0">
-                <label htmlFor="notes" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">Detalhes e Pedidos Especiais</label>
-                <textarea id="notes" name="notes" rows={4} placeholder="Indique eventuais pedidos especiais..." className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] resize-none text-sm sm:text-base rounded-none"></textarea>
+                <label htmlFor="notes" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.notes}</label>
+                <textarea id="notes" name="notes" rows={3} placeholder={t.notesPlaceholder} className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] resize-none text-sm sm:text-base rounded-none"></textarea>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
               <input type="checkbox" id="rgpd" name="rgpd" required className="mt-1 h-4 w-4 border-stone-300 text-[#084063] focus:ring-[#084063]" />
-              <label htmlFor="rgpd" className="text-xs sm:text-sm font-light text-stone-500 leading-relaxed mt-0.5">
-                Li e aceito os <Link href="/termos" className="underline hover:text-[#084063] transition-colors">Termos e Condições</Link> e a <Link href="/privacidade" className="underline hover:text-[#084063] transition-colors">Política de Privacidade</Link>, e autorizo o tratamento dos meus dados para efeitos de gestão da reserva.
+              <label htmlFor="rgpd" className="text-xs sm:text-sm font-light text-stone-600 leading-relaxed mt-0.5">
+                {t.consentBefore}<Link href={t.termsHref} className="underline hover:text-[#084063] transition-colors">{t.terms}</Link>{t.consentMiddle}<Link href={t.privacyHref} className="underline hover:text-[#084063] transition-colors">{t.privacy}</Link>{t.consentAfter}
               </label>
             </div>
 
@@ -566,22 +689,22 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
             )}
 
             {/* BOTÕES DE DUPLA AÇÃO OTIMIZADOS MOBILE */}
-            <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="pt-2 md:pt-4 flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
               <button 
                 type="button"
                 disabled={isSubmitting}
                 onClick={(e) => handleActionSubmit('reservar', e)}
-                className="w-full sm:w-auto px-8 sm:px-10 py-4 bg-[#084063] text-white text-xs font-medium tracking-[0.2em] uppercase hover:opacity-90 disabled:opacity-70 transition-opacity"
+                className="w-full sm:w-auto px-8 sm:px-10 py-3.5 md:py-4 bg-[#084063] text-white text-xs font-medium tracking-[0.2em] uppercase hover:opacity-90 disabled:opacity-70 transition-opacity"
               >
-                {isSubmitting ? "A Processar..." : "Reservar de Imediato (Pagar Sinal)"}
+                {isSubmitting ? t.processing : t.bookNow}
               </button>
               <button 
                 type="button"
                 disabled={isSubmitting}
                 onClick={(e) => handleActionSubmit('informacao', e)}
-                className="w-full sm:w-auto px-8 sm:px-10 py-4 border border-[#084063] text-[#084063] text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#084063] hover:text-white disabled:opacity-70 transition-colors"
+                className="w-full sm:w-auto px-8 sm:px-10 py-3.5 md:py-4 border border-[#084063] text-[#084063] text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#084063] hover:text-white disabled:opacity-70 transition-colors"
               >
-                {isSubmitting ? "A Processar..." : "Pedir Apenas Informações"}
+                {isSubmitting ? t.processing : t.askInfo}
               </button>
             </div>
           </form>

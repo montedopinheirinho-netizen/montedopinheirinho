@@ -10,12 +10,12 @@ export const metadata = pageMetadata({
 
 export default function TermosCondicoes() {
   return (
-    <div className="flex flex-col w-full bg-white text-[#084063] min-h-screen pt-16 pb-24">
-      <div className="max-w-4xl mx-auto px-6 py-12 w-full">
-        <h1 className="text-3xl font-light tracking-widest uppercase mb-8 text-center">Termos e Condições</h1>
-        <p className="text-xs text-stone-400 text-center tracking-widest uppercase mb-16">Registo AL: 38186/AL | Atualizado em Agosto de 2026</p>
+    <div className="flex flex-col w-full bg-white text-[#084063] min-h-screen">
+      <div className="max-w-4xl mx-auto px-5 md:px-6 py-10 md:py-16 w-full">
+        <h1 className="text-2xl md:text-3xl font-light tracking-[0.12em] md:tracking-widest uppercase mb-4 md:mb-8 text-center">Termos e Condições</h1>
+        <p className="text-xs text-stone-500 text-center tracking-widest uppercase mb-8 md:mb-12">Registo AL: 38186/AL | Atualizado em Agosto de 2026</p>
 
-        <div className="space-y-12 font-light text-stone-600 leading-relaxed text-sm">
+        <div className="space-y-8 md:space-y-12 font-light text-stone-600 leading-relaxed text-sm">
           <section>
             <h2 className="text-lg font-medium uppercase tracking-wider text-[#084063] mb-4">1. Âmbito e Caraterísticas da Propriedade</h2>
             <p>
