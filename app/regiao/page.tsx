@@ -47,6 +47,9 @@ export default function Regiao() {
               <p>
                 <strong>Barragens de Fonte Serne e Campilhas:</strong> a Barragem de Fonte Serne fica a apenas 2 km do Monte e a Barragem de Campilhas um pouco mais à frente — espelhos de água para piqueniques, pesca desportiva e fins de tarde tranquilos.
               </p>
+              <p>
+                <strong>À porta de casa:</strong> a 500 metros do Monte há uma barragem onde se pode ir tomar banho, e à volta muitos caminhos de terra sossegados, ótimos para passear a pé ou de bicicleta — temos bicicletas disponíveis para os hóspedes.
+              </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <a 
@@ -89,7 +92,7 @@ export default function Regiao() {
                 Dominada pelo seu imponente <strong>Castelo Medieval e Igreja Matriz</strong>, que se erguem no topo da colina com vista até ao mar, Santiago do Cacém é a fusão perfeita entre a riqueza histórica e a conveniência urbana.
               </p>
               <p>
-                Sugerimos uma visita às impressionantes <strong>Ruínas Romanas de Miróbriga</strong>. A cidade oferece ainda todos os serviços modernos de que possa precisar durante a sua estadia: grandes supermercados e farmácias.
+                Sugerimos uma visita às impressionantes <strong>Ruínas Romanas de Miróbriga</strong>. Para o dia a dia, há comércio e serviços em São Domingos e em Santiago do Cacém — supermercados, farmácias e o essencial durante a estadia. Porto Covo e Vila Nova de Milfontes ficam a cerca de 20 minutos.
               </p>
             </div>
             <a 

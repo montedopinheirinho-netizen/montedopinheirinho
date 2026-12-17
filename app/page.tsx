@@ -45,7 +45,7 @@ const faqItems = [
   {
     question: "Servem pequeno-almoço? E animais de estimação?",
     answer:
-      "Não servimos pequeno-almoço nem temos serviço incluído: a cozinha está totalmente equipada para os hóspedes. Se quiserem, podem contratar serviço opcional de empregada, cozinheira e limpeza durante a estadia. Não aceitamos animais de estimação. Temos bicicletas e berço para bebé disponíveis, ar condicionado na sala e aquecimentos em todos os quartos.",
+      "Não servimos pequeno-almoço nem temos serviço incluído, mas deixamos sempre um cabaz de boas-vindas à chegada e a cozinha está totalmente equipada para os hóspedes, com churrasco no exterior. Se quiserem, podem contratar serviço opcional de empregada, cozinheira e limpeza durante a estadia. Não aceitamos animais de estimação. Temos bicicletas e berço para bebé disponíveis, ar condicionado na sala e aquecimentos em todos os quartos.",
   },
   {
     question: "Quanto custa a estadia e como reservo?",
@@ -259,7 +259,7 @@ export default function Home() {
             </Link>
             <Link href="/regiao#trilhos" className="border border-stone-200 bg-stone-50 p-5 md:p-6 hover:border-[#084063] transition-colors">
               <h3 className="text-base md:text-lg font-medium uppercase tracking-[0.12em] md:tracking-widest mb-2">Trilhos e barragens</h3>
-              <p className="text-stone-600 font-light text-sm leading-relaxed">Caminhos de Santiago e Rota Vicentina junto ao Monte, Barragem de Fonte Serne a 2 km e Barragem de Campilhas para piqueniques e pesca.</p>
+              <p className="text-stone-600 font-light text-sm leading-relaxed">Caminhos de Santiago e Rota Vicentina junto ao Monte, caminhos de terra sossegados para passear, uma barragem a 500 metros para um mergulho e a Barragem de Fonte Serne a 2 km.</p>
             </Link>
             <Link href="/regiao#santiago" className="border border-stone-200 bg-stone-50 p-5 md:p-6 hover:border-[#084063] transition-colors">
               <h3 className="text-base md:text-lg font-medium uppercase tracking-[0.12em] md:tracking-widest mb-2">Santiago do Cacém e Miróbriga</h3>

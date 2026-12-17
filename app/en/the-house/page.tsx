@@ -97,12 +97,12 @@ export default function OMonte() {
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Wi-Fi throughout the house</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Wi-Fi across the property and a fully equipped kitchen for guests to cook. No service is included, but optional housekeeping, a cook and cleaning can be hired during your stay.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">Wi-Fi across the property and a fully equipped kitchen for guests to cook. No service is included, but we always leave a welcome basket on arrival, and optional housekeeping, a cook and cleaning can be hired during your stay.</p>
             </div>
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Near beaches and reservoirs</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Fonte Serne reservoir 2 km away, Santiago do Cacém 15 minutes, Porto Covo beaches 20 minutes and Vila Nova de Milfontes 25 minutes.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">A reservoir 500 metres away for a swim, Fonte Serne reservoir 2 km away, Santiago do Cacém 15 minutes and the beaches of Porto Covo and Vila Nova de Milfontes about 20 minutes away.</p>
             </div>
           </div>
         </div>
