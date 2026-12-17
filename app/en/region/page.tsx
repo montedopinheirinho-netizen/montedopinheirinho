@@ -46,10 +46,10 @@ export default function Regiao() {
                 <strong>Camino de Santiago and Rota Vicentina:</strong> trails pass by the house for morning walks, mountain biking and running through the Alentejo countryside, among pines and cork oaks.
               </p>
               <p>
-                <strong>Fonte Serne and Campilhas reservoirs:</strong> Fonte Serne reservoir is just 2 km from the house and Campilhas reservoir a little further — calm waters for picnics, fishing and quiet late afternoons.
+                <strong>Fonte Serne and Campilhas reservoirs:</strong> Fonte Serne reservoir has two access points from the house — an arm 500 metres away where you can swim, and the larger part, with more water, 2 km away. Campilhas reservoir is a little further — calm waters for picnics, fishing and quiet late afternoons.
               </p>
               <p>
-                <strong>On the doorstep:</strong> 500 metres from the house there is a reservoir where you can swim, and all around are quiet dirt tracks, perfect for walks or bike rides — bicycles are available for guests.
+                <strong>On the doorstep:</strong> 500 metres from the house is an arm of Fonte Serne reservoir where you can swim, and all around are quiet dirt tracks, perfect for walks or bike rides — bicycles are available for guests.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -93,7 +93,7 @@ export default function Regiao() {
                 Dominated by its <strong>medieval castle and parish church</strong> on the hilltop, with views to the sea, Santiago do Cacém blends rich history with everyday convenience.
               </p>
               <p>
-                Do visit the impressive <strong>Roman ruins of Miróbriga</strong>. For everyday needs there are shops and services in São Domingos and Santiago do Cacém — supermarkets, pharmacies and the essentials during your stay. Porto Covo and Vila Nova de Milfontes are about 20 minutes away.
+                Do visit the impressive <strong>Roman ruins of Miróbriga</strong>. For everyday needs there are shops and services in São Domingos and Santiago do Cacém — supermarkets, pharmacies and the essentials during your stay. Porto Covo is about 20 minutes away and Vila Nova de Milfontes about 25 minutes.
               </p>
             </div>
             <a 

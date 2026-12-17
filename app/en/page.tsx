@@ -260,7 +260,7 @@ export default function Home() {
             </Link>
             <Link href="/en/region#trails" className="border border-stone-200 bg-stone-50 p-5 md:p-6 hover:border-[#084063] transition-colors">
               <h3 className="text-base md:text-lg font-medium uppercase tracking-[0.12em] md:tracking-widest mb-2">Trails and reservoirs</h3>
-              <p className="text-stone-600 font-light text-sm leading-relaxed">Camino de Santiago and Rota Vicentina trails by the house, quiet dirt tracks for walks, a reservoir 500 metres away for a swim and Fonte Serne reservoir 2 km away.</p>
+              <p className="text-stone-600 font-light text-sm leading-relaxed">Camino de Santiago and Rota Vicentina trails by the house, quiet dirt tracks for walks, an arm of Fonte Serne reservoir 500 metres away for a swim — the larger part of the reservoir is 2 km away.</p>
             </Link>
             <Link href="/en/region#santiago" className="border border-stone-200 bg-stone-50 p-5 md:p-6 hover:border-[#084063] transition-colors">
               <h3 className="text-base md:text-lg font-medium uppercase tracking-[0.12em] md:tracking-widest mb-2">Santiago do Cacém and Miróbriga</h3>

@@ -102,7 +102,7 @@ export default function OMonte() {
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Near beaches and reservoirs</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">A reservoir 500 metres away for a swim, Fonte Serne reservoir 2 km away, Santiago do Cacém 15 minutes and the beaches of Porto Covo and Vila Nova de Milfontes about 20 minutes away.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">An arm of Fonte Serne reservoir 500 metres away for a swim (the larger part of the reservoir is 2 km away), Santiago do Cacém 15 minutes, Porto Covo beaches about 20 minutes and Vila Nova de Milfontes about 25 minutes away.</p>
             </div>
           </div>
         </div>
