@@ -101,7 +101,7 @@ export default function OMonte() {
             <div className="flex flex-col items-center text-center">
               <div className="w-12 h-[1px] bg-white/30 mb-6"></div>
               <h3 className="text-lg uppercase tracking-[0.12em] md:tracking-widest mb-3 font-medium">Perto das praias e das barragens</h3>
-              <p className="text-white/70 font-light text-sm leading-relaxed">Um braço da Barragem de Fonte Serne a 500 metros para um mergulho (a parte maior da barragem fica a 2 km), Santiago do Cacém a 15 minutos, praias de Porto Covo a cerca de 20 minutos e Vila Nova de Milfontes a cerca de 25 minutos.</p>
+              <p className="text-white/70 font-light text-sm leading-relaxed">Um braço da Barragem de Fonte Serne a 500 metros para tomar banho e a parte principal a 2 km, com mota de água, barco, ski aquático e canoagem; Santiago do Cacém a 15 minutos, praias de Porto Covo a cerca de 20 minutos e Vila Nova de Milfontes a cerca de 25 minutos.</p>
             </div>
           </div>
         </div>

@@ -43,13 +43,10 @@ export default function Regiao() {
             </h2>
             <div className="space-y-4 text-stone-600 font-light text-sm leading-relaxed mb-8">
               <p>
-                <strong>Camino de Santiago and Rota Vicentina:</strong> trails pass by the house for morning walks, mountain biking and running through the Alentejo countryside, among pines and cork oaks.
+                <strong>Camino de Santiago and Rota Vicentina:</strong> trails and quiet dirt tracks pass by the house, good for walking, running and cycling among pines and cork oaks. Bicycles are available for guests.
               </p>
               <p>
-                <strong>Fonte Serne and Campilhas reservoirs:</strong> Fonte Serne reservoir has two access points from the house — an arm 500 metres away where you can swim, and the larger part, with more water, 2 km away. Campilhas reservoir is a little further — calm waters for picnics, fishing and quiet late afternoons.
-              </p>
-              <p>
-                <strong>On the doorstep:</strong> 500 metres from the house is an arm of Fonte Serne reservoir where you can swim, and all around are quiet dirt tracks, perfect for walks or bike rides — bicycles are available for guests.
+                <strong>Fonte Serne reservoir:</strong> it has two access points from the house. An arm of the reservoir is 500 metres away, where you can swim. The main part is 2 km away — there you can go jet skiing and boating, water skiing and canoeing. A little further on is Campilhas reservoir, good for picnics and fishing.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
