@@ -13,7 +13,7 @@ export default function TermosCondicoes() {
     <div className="flex flex-col w-full bg-white text-[#084063] min-h-screen">
       <div className="max-w-4xl mx-auto px-5 md:px-6 py-10 md:py-16 w-full">
         <h1 className="text-2xl md:text-3xl font-light tracking-[0.12em] md:tracking-widest uppercase mb-4 md:mb-8 text-center">Termos e Condições</h1>
-        <p className="text-xs text-stone-500 text-center tracking-widest uppercase mb-8 md:mb-12">Registo AL: 38186/AL | Atualizado em Agosto de 2026</p>
+        <p className="text-xs text-stone-500 text-center tracking-widest uppercase mb-8 md:mb-12">Registo AL: 38186/AL | Atualizado em Dezembro de 2026</p>
 
         <div className="space-y-8 md:space-y-12 font-light text-stone-600 leading-relaxed text-sm">
           <section>
@@ -46,7 +46,7 @@ export default function TermosCondicoes() {
           <section>
             <h2 className="text-lg font-medium uppercase tracking-wider text-[#084063] mb-4">4. Políticas de Cancelamento e Reembolso</h2>
             <p className="mb-3">
-              <strong>Alojamento / Estadias:</strong> As reservas podem ser canceladas sem qualquer penalização até <strong>30 dias antes</strong> da data de check-in, sendo garantido o reembolso total. Cancelamentos efetuados com menos de 30 dias de antecedência não têm direito a reembolso.
+              <strong>Alojamento / Estadias:</strong> Cancelamento com mais de <strong>30 dias</strong> de antecedência face ao check-in: reembolso de <strong>100%</strong>. Entre <strong>15 e 30 dias</strong>: reembolso de <strong>50%</strong>. Com menos de <strong>15 dias</strong>: sem reembolso.
             </p>
             <p className="mb-3">
               <strong>Eventos:</strong> Para o bloqueio e garantia da data, é exigido o pagamento de um sinal de 50%. Os restantes 50% deverão ser liquidados até 30 dias antes do evento. Em caso de cancelamento com menos de <strong>45 dias</strong> de antecedência da data do evento, não haverá lugar a qualquer reembolso.
@@ -69,7 +69,7 @@ export default function TermosCondicoes() {
           <section>
             <h2 className="text-lg font-medium uppercase tracking-wider text-[#084063] mb-4">6. Normas de Convivência e Ocupação</h2>
             <p>
-              A propriedade destina-se ao descanso, lazer familiar e eventos devidamente planeados e autorizados pela gestão. Não é permitido fumar nos espaços interiores. O número de hóspedes alojados não pode exceder a lotação máxima contratada.
+              A propriedade destina-se ao descanso e lazer familiar. A tarifa diária inclui até <strong>10 hóspedes</strong>; o máximo é de <strong>12 hóspedes</strong>, com um acréscimo de <strong>75€ por noite por cada pessoa adicional</strong> (11.ª e 12.ª). Não é permitido fumar nos espaços interiores. <strong>Eventos:</strong> qualquer evento (festa, celebração, casamento ou reunião com pessoas além dos hóspedes alojados) tem de ser previamente comunicado e <strong>autorizado por escrito pela gestão</strong>. A tarifa diária de alojamento <strong>não inclui eventos</strong> — os eventos são sempre objeto de cotação à parte e de autorização prévia.
             </p>
           </section>
 

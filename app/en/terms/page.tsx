@@ -14,7 +14,7 @@ export default function TermosCondicoes() {
     <div className="flex flex-col w-full bg-white text-[#084063] min-h-screen">
       <div className="max-w-4xl mx-auto px-5 md:px-6 py-10 md:py-16 w-full">
         <h1 className="text-2xl md:text-3xl font-light tracking-[0.12em] md:tracking-widest uppercase mb-4 md:mb-8 text-center">Terms & Conditions</h1>
-        <p className="text-xs text-stone-500 text-center tracking-widest uppercase mb-8 md:mb-12">Local accommodation licence: 38186/AL | Updated August 2026</p>
+        <p className="text-xs text-stone-500 text-center tracking-widest uppercase mb-8 md:mb-12">Local accommodation licence: 38186/AL | Updated December 2026</p>
 
         <div className="space-y-8 md:space-y-12 font-light text-stone-600 leading-relaxed text-sm">
           <section>
@@ -47,7 +47,7 @@ export default function TermosCondicoes() {
           <section>
             <h2 className="text-lg font-medium uppercase tracking-wider text-[#084063] mb-4">4. Cancellation and refund policy</h2>
             <p className="mb-3">
-              <strong>Stays:</strong> bookings may be cancelled free of charge up to <strong>30 days before</strong> check-in, with a full refund. Cancellations made less than 30 days in advance are not refundable.
+              <strong>Stays:</strong> cancellations more than <strong>30 days</strong> before check-in: <strong>100% refund</strong>. Between <strong>15 and 30 days</strong>: <strong>50% refund</strong>. Less than <strong>15 days</strong>: no refund.
             </p>
             <p className="mb-3">
               <strong>Events:</strong> to block and guarantee the date, a 50% deposit is required. The remaining 50% is due up to 30 days before the event. Cancellations made less than <strong>45 days</strong> before the event date are not refundable.
@@ -70,7 +70,7 @@ export default function TermosCondicoes() {
           <section>
             <h2 className="text-lg font-medium uppercase tracking-wider text-[#084063] mb-4">6. House rules and occupancy</h2>
             <p>
-              The property is intended for rest, family leisure and duly planned events authorised by management. Smoking is not permitted indoors. The number of guests staying may not exceed the maximum contracted occupancy.
+              The property is intended for rest and family leisure. The nightly rate includes up to <strong>10 guests</strong>; the maximum is <strong>12 guests</strong>, with a supplement of <strong>€75 per night for each additional guest</strong> (11th and 12th). Smoking is not permitted indoors. <strong>Events:</strong> any event (party, celebration, wedding or gathering with people beyond the staying guests) must be communicated in advance and <strong>authorised in writing by management</strong>. The nightly accommodation rate <strong>does not include events</strong> — events are always quoted separately and require prior authorisation.
             </p>
           </section>
 
