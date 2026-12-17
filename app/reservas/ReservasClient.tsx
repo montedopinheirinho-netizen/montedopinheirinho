@@ -96,7 +96,7 @@ const STRINGS = {
     discountsTitle: "Descontos de Estadia",
     discounts: <>• <strong>15% de desconto</strong> em 7+ noites.<br />• <strong>25% de desconto</strong> em estadias mensais (30+ noites).</>,
     rulesTitle: "Regras de Reserva",
-    rules: "Época base: min. 2 noites | Maio/Junho: min. 2 | Julho: min. 3 | Agosto: min. 5 | Setembro: min. 3 | Natal/Ano Novo (22 dez–6 jan): min. 3 noites.",
+    rules: "Época base: min. 2 noites | Maio: min. 2 | Junho: min. 3 | Julho: min. 4 | Agosto: min. 5 | Setembro: min. 3 | Natal/Ano Novo (22 dez–6 jan): min. 3 noites.",
     previous: "Anterior",
     next: "Seguinte",
     available: "Disponível",
@@ -157,7 +157,7 @@ const STRINGS = {
     discountsTitle: "Long-stay discounts",
     discounts: <>• <strong>15% off</strong> stays of 7+ nights.<br />• <strong>25% off</strong> monthly stays (30+ nights).</>,
     rulesTitle: "Booking rules",
-    rules: "Low season: min. 2 nights | May/June: min. 2 | July: min. 3 | August: min. 5 | September: min. 3 | Christmas/New Year (22 Dec–6 Jan): min. 3 nights.",
+    rules: "Low season: min. 2 nights | May: min. 2 | June: min. 3 | July: min. 4 | August: min. 5 | September: min. 3 | Christmas/New Year (22 Dec–6 Jan): min. 3 nights.",
     previous: "Previous",
     next: "Next",
     available: "Available",
@@ -261,11 +261,14 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
     if ((m === 12 && day >= 22) || (m === 1 && day <= 6)) {
       return { price: 700, minStay: 3 }; // Natal / Fim de Ano (22 dez–6 jan)
     }
-    if (m === 5 || m === 6) {
-      return { price: 600, minStay: 2 }; // Maio / Junho
+    if (m === 5) {
+      return { price: 600, minStay: 2 }; // Maio
+    }
+    if (m === 6) {
+      return { price: 600, minStay: 3 }; // Junho
     }
     if (m === 7) {
-      return { price: 650, minStay: 3 }; // Julho
+      return { price: 650, minStay: 4 }; // Julho
     }
     if (m === 8) {
       return { price: 700, minStay: 5 }; // Agosto
