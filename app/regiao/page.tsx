@@ -42,13 +42,10 @@ export default function Regiao() {
             </h2>
             <div className="space-y-4 text-stone-600 font-light text-sm leading-relaxed mb-8">
               <p>
-                <strong>Caminhos de Santiago e Rota Vicentina:</strong> junto ao Monte passam trilhos para caminhadas matinais, passeios de bicicleta (BTT) e jogging imerso no campo alentejano, entre pinheiros e montado.
+                <strong>Caminhos de Santiago e Rota Vicentina:</strong> junto ao Monte passam trilhos e caminhos de terra sossegados, bons para caminhar, correr e andar de bicicleta entre pinheiros e montado. Temos bicicletas disponíveis para os hóspedes.
               </p>
               <p>
-                <strong>Barragens de Fonte Serne e Campilhas:</strong> a Barragem de Fonte Serne tem dois acessos a partir do Monte — um braço a 500 metros, onde se pode tomar banho, e a parte maior, com mais água, a 2 km. A Barragem de Campilhas fica um pouco mais à frente — espelhos de água para piqueniques, pesca desportiva e fins de tarde tranquilos.
-              </p>
-              <p>
-                <strong>À porta de casa:</strong> a 500 metros do Monte fica um braço da Barragem de Fonte Serne onde se pode ir tomar banho, e à volta muitos caminhos de terra sossegados, ótimos para passear a pé ou de bicicleta — temos bicicletas disponíveis para os hóspedes.
+                <strong>Barragem de Fonte Serne:</strong> tem dois acessos a partir do Monte. Um braço da barragem fica a 500 metros, onde se pode tomar banho. A parte principal fica a 2 km — aí pode-se andar de mota de água e de barco, fazer ski aquático e canoagem. Um pouco mais à frente fica a Barragem de Campilhas, boa para piqueniques e pesca.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
