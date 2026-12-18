@@ -125,7 +125,6 @@ export default function OMonte() {
           </div>
           
           <GaleriaMonte lang="en" />
-          </div>
         </div>
       </section>
 
