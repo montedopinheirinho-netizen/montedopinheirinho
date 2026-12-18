@@ -68,7 +68,7 @@ export default function Regiao() {
             </div>
           </div>
           <div className="h-52 sm:h-64 md:h-[450px] w-full relative order-first md:order-last border border-stone-200 shadow-sm">
-            <Image src="/foto-barragem.jpg" alt="Barragem e trilhos no Alentejo Litoral, perto de Santiago do Cacém" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
+            <Image src="/imagens/barragem-fonte-serne-por-do-sol-perto-monte-do-pinheirinho.jpg" alt="Pôr do sol na Barragem de Fonte Serne, a 500 metros do Monte do Pinheirinho, Santiago do Cacém" title="Pôr do sol na Barragem de Fonte Serne" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
           </div>
         </div>
       </section>

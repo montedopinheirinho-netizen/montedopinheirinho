@@ -160,7 +160,7 @@ export default function Home() {
           </div>
           <div className="w-full md:w-1/2">
             <div className="relative w-full h-64 sm:h-80 md:h-[500px] bg-stone-100 shadow-sm">
-              <Image src="/foto-espaco.jpeg" alt="Traditional Alentejo country house at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
+              <Image src="/imagens/monte-do-pinheirinho-mesa-pergola-jarro-barro-santiago-do-cacem.jpg" alt="Table under the pergola with a clay jug and hammock at Monte do Pinheirinho, Santiago do Cacém, Alentejo" title="Table under the pergola" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row gap-7 md:gap-16 items-center">
           <div className="w-full md:w-1/2">
             <div className="relative w-full h-64 sm:h-80 md:h-[500px] bg-stone-200 shadow-sm">
-              <Image src="/foto-piscina.jpeg" alt="Private outdoor pool and lawn at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
+              <Image src="/imagens/monte-do-pinheirinho-piscina-privada-casa-santiago-do-cacem.jpg" alt="Private pool reflecting the Monte do Pinheirinho country house in Santiago do Cacém" title="Private pool and the house" fill sizes="(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 48px)" className="object-cover" />
             </div>
           </div>
           <div className="w-full md:w-1/2 flex flex-col items-start">

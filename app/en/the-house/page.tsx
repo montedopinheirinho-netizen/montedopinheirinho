@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import { FOTOS_MONTE } from "../../../lib/fotos";
 import { pageMetadata } from "../../../lib/site";
 
 export const metadata = pageMetadata({
@@ -135,6 +136,15 @@ export default function OMonte() {
             <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-8.jpg" alt="Private pool and sun loungers at Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
             <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-9.jpg" alt="Pergola and lawn for celebrations in the Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
             <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-10.jpg" alt="Porch of the country house in the Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
+
+            {FOTOS_MONTE.map((foto) => (
+              <figure key={foto.file} className="border border-stone-200 bg-white">
+                <div className="relative w-full h-32 sm:h-40 md:h-56">
+                  <Image src={foto.src} alt={foto.altEn} title={foto.capEn} fill loading="lazy" sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" />
+                </div>
+                <figcaption className="px-2 py-1.5 text-[11px] leading-snug text-stone-600 font-light">{foto.capEn} — Monte do Pinheirinho</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
