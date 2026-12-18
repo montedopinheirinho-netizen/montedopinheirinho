@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { FOTOS_MONTE } from "../../lib/fotos";
+import GaleriaMonte from "../components/GaleriaMonte";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
@@ -123,28 +123,7 @@ export default function OMonte() {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4">
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-1.JPG" alt="Corredor da casa de campo do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-2.JPG" alt="Quarto de casal do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-3.JPG" alt="Quarto do Monte do Pinheirinho, Santiago do Cacém" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-4.JPG" alt="Quarto com janela para o campo alentejano" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-5.jpeg" alt="Exterior da casa do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-6.jpeg" alt="Alpendre e rede de descanso no Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-7.jpg" alt="Jardim e pinheiros do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-8.jpg" alt="Piscina privada e espreguiçadeiras do Monte do Pinheirinho" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-9.jpg" alt="Pérgola e relvado para celebrações no Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-            <div className="relative w-full h-32 sm:h-40 md:h-56 border border-stone-200"><Image src="/galeria-10.jpg" alt="Alpendre da casa de campo no Alentejo" fill sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" /></div>
-
-            {FOTOS_MONTE.map((foto) => (
-              <figure key={foto.file} className="border border-stone-200 bg-white">
-                <div className="relative w-full h-32 sm:h-40 md:h-56">
-                  <Image src={foto.src} alt={foto.altPt} title={foto.capPt} fill loading="lazy" sizes="(min-width: 1280px) 230px, (min-width: 768px) calc(20vw - 22px), calc(50vw - 28px)" className="object-cover" />
-                </div>
-                <figcaption className="px-2 py-1.5 text-[11px] leading-snug text-stone-600 font-light">{foto.capPt} — Monte do Pinheirinho</figcaption>
-              </figure>
-            ))}
-          </div>
+          <GaleriaMonte lang="pt" />
         </div>
       </section>
 
