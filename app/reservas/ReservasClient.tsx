@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "../../lib/supabase";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 
 // --- Componente de Dropdown Personalizado ---
 interface Option {
@@ -114,6 +115,12 @@ const STRINGS = {
     includesExtra: "Inclui",
     extraGuests: "hóspedes extra",
     discountApplied: "Desconto aplicado",
+    newYearBanner: "Ano Novo: 15% de desconto em todas as reservas feitas entre 1 e 31 de janeiro, para estadias em 2027",
+    newYearBannerSoon: "Ano Novo: a partir de 1 de janeiro, 15% de desconto em todas as reservas para estadias em 2027",
+    newYearBannerNote: "Aplicado automaticamente no total. Não é cumulativo: aplica-se só o melhor desconto (30+ noites: 25%). Eventos sob orçamento, fora da promoção.",
+    newYearDiscountApplied: "Desconto Ano Novo aplicado",
+    youSave: "Poupa",
+    leadConsent: "Quero receber por email um lembrete desta estadia e ofertas do Monte do Pinheirinho. Posso cancelar a qualquer momento. (Opcional — sem isto, não enviamos emails promocionais.)",
     monthlyStay: "Estadia Mensal",
     weeklyStay: "Estadia Semanal",
     estimated: "Valor Estimado",
@@ -175,6 +182,12 @@ const STRINGS = {
     includesExtra: "Includes",
     extraGuests: "extra guests",
     discountApplied: "Discount applied",
+    newYearBanner: "New Year: 15% off all bookings made between 1 and 31 January, for stays in 2027",
+    newYearBannerSoon: "New Year: from 1 January, 15% off all bookings for stays in 2027",
+    newYearBannerNote: "Applied automatically to the total. Discounts do not combine: only the best one applies (30+ nights: 25%). Events are quoted separately and excluded.",
+    newYearDiscountApplied: "New Year discount applied",
+    youSave: "You save",
+    leadConsent: "Email me a reminder about this stay and offers from Monte do Pinheirinho. I can opt out at any time. (Optional — without this, we send no promotional email.)",
     monthlyStay: "Monthly stay",
     weeklyStay: "Weekly stay",
     estimated: "Estimated total",
@@ -211,6 +224,61 @@ const STRINGS = {
   },
 };
 
+// --- Desconto Ano Novo (promoção temporária, regras de Francisco 2026-12-22) ---
+// Entre 1 e 31 jan 2027 (Europe/Lisbon), TODAS as reservas para estadias
+// em 2027 têm 15%; 30+ noites sobe para 25%. NÃO cumulativo: aplica-se
+// só o melhor desconto. Antes de 1 jan o banner anuncia o início; depois
+// de 31 jan desaparece e voltam os preços/descontos normais.
+const NEW_YEAR_PROMO_START = "2027-01-01";
+const NEW_YEAR_PROMO_DEADLINE = "2027-01-31";
+
+function lisbonToday(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Lisbon",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
+
+function isNewYearPromoWindow(lisbonDate: string): boolean {
+  return lisbonDate >= NEW_YEAR_PROMO_START && lisbonDate <= NEW_YEAR_PROMO_DEADLINE;
+}
+
+function isNewYearPromoSoon(lisbonDate: string): boolean {
+  // Anúncio elegante antes da abertura (ex.: story de 29 dez): só em
+  // dezembro de 2026, para não ficar um banner eterno fora de época.
+  return lisbonDate >= "2026-12-01" && lisbonDate < NEW_YEAR_PROMO_START;
+}
+
+/**
+ * Percentagem de desconto: em janeiro, 15% em todas as estadias de 2027
+ * e 25% em 30+ noites; fora da janela, o desconto de estadia longa
+ * habitual (15% em 7+, 25% em 30+). Nunca acumula — só o melhor.
+ * `isNewYearPromo` marca que o desconto vem da promoção de janeiro
+ * (para o selo/rótulo), mesmo quando coincide com o de estadia longa.
+ */
+function discountFor(totalNights: number, checkIn: string, lisbonDate: string) {
+  const longStayPercent = totalNights >= 30 ? 25 : totalNights >= 7 ? 15 : 0;
+  const inPromo =
+    totalNights > 0 && checkIn.startsWith("2027-") && isNewYearPromoWindow(lisbonDate);
+  const newYearPercent = inPromo ? (totalNights >= 30 ? 25 : 15) : 0;
+  return {
+    percent: Math.max(longStayPercent, newYearPercent),
+    isNewYearPromo: inPromo,
+  };
+}
+
+function formatEUR(value: number, locale: "pt" | "en"): string {
+  return new Intl.NumberFormat(locale === "pt" ? "pt-PT" : "en-GB", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+  }).format(value);
+}
+
 export default function ReservasClient({ initialYear, initialMonth, initialToday, locale = "pt" }: ReservasClientProps) {
   const t = STRINGS[locale];
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -226,6 +294,67 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   const [bookingType, setBookingType] = useState("Alojamento Exclusivo");
   const [language, setLanguage] = useState<string>(locale);
   const [guests, setGuests] = useState(2);
+  const [leadEmail, setLeadEmail] = useState("");
+  const [leadName, setLeadName] = useState("");
+  const [leadConsent, setLeadConsent] = useState(false);
+  const leadSentRef = useRef<string>("");
+  const formStartedRef = useRef(false);
+  // Data atual em Europe/Lisbon (arranca com a do servidor e atualiza no
+  // cliente), para o banner e a promoção desligarem sozinhos a 1 fev 2027
+  // mesmo com a página aberta.
+  const [lisbonDate, setLisbonDate] = useState(initialToday);
+
+  useEffect(() => {
+    const update = () => setLisbonDate(lisbonToday());
+    update();
+    const id = setInterval(update, 60000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Tracking sem dados pessoais (Vercel Analytics, já ativo no site):
+  // visita à página de reservas. Início de formulário e submissão são
+  // registados nos handlers abaixo.
+  useEffect(() => {
+    track("reservas_view", { locale });
+  }, [locale]);
+
+  const markFormStart = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      track("reservas_form_start", { locale });
+    }
+  };
+
+  // Lead abandonado: só com consentimento explícito (checkbox opcional),
+  // email válido e datas escolhidas. Sem consentimento, nada é guardado
+  // nem enviado. Uma vez por combinação email+datas nesta sessão.
+  useEffect(() => {
+    const email = leadEmail.trim().toLowerCase();
+    if (!leadConsent || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    if (bookingType !== "Alojamento Exclusivo" || !checkIn || !checkOut || checkIn >= checkOut) return;
+    const key = `${email}|${checkIn}|${checkOut}`;
+    if (leadSentRef.current === key) return;
+    const id = setTimeout(() => {
+      leadSentRef.current = key;
+      fetch("/api/lead-abandonado", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: leadName.trim(),
+          email,
+          check_in: checkIn,
+          check_out: checkOut,
+          guests,
+          language: locale,
+          consent: true,
+        }),
+        keepalive: true,
+      })
+        .then(() => track("reservas_lead_captured", { locale }))
+        .catch(() => {});
+    }, 2500);
+    return () => clearTimeout(id);
+  }, [leadConsent, leadEmail, leadName, bookingType, checkIn, checkOut, guests, locale]);
 
   // Carregar bloqueios (Supabase + Buffer Limpeza 2 dias)
   useEffect(() => {
@@ -302,16 +431,14 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   const extraGuestsFee = extraGuests * 75 * totalNights;
   const subtotal = baseNightlyTotal + extraGuestsFee;
 
-  let discountPercent = 0;
-  let discountAmount = 0;
-
-  if (totalNights >= 30) {
-    discountPercent = 25;
-    discountAmount = subtotal * 0.25;
-  } else if (totalNights >= 7) {
-    discountPercent = 15;
-    discountAmount = subtotal * 0.15;
-  }
+  // Melhor desconto entre Ano Novo e estadia longa, sem acumular.
+  // Incide sobre o subtotal completo (inclui suplemento 11.º/12.º hóspede).
+  const { percent: discountPercent, isNewYearPromo: isNewYearPromoApplied } = discountFor(
+    totalNights,
+    checkIn,
+    lisbonDate
+  );
+  const discountAmount = subtotal * (discountPercent / 100);
 
   const totalPrice = Math.round((subtotal - discountAmount) * 100) / 100;
 
@@ -376,6 +503,30 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
       return;
     }
 
+    // Recalcular no momento da submissão, com a data de Lisboa desse
+    // instante: o total guardado e o do email levam o desconto certo
+    // mesmo se o prazo da promoção terminar com a página aberta.
+    const submitLisbonDate = lisbonToday();
+    setLisbonDate(submitLisbonDate);
+    const isStay = bookingType === "Alojamento Exclusivo";
+    const { percent: submitDiscountPercent, isNewYearPromo: submitIsPromo } = isStay
+      ? discountFor(totalNights, checkIn, submitLisbonDate)
+      : { percent: 0, isNewYearPromo: false };
+    const submitDiscountAmount = Math.round(subtotal * (submitDiscountPercent / 100) * 100) / 100;
+    const submitTotalPrice =
+      Math.round((subtotal - submitDiscountAmount) * 100) / 100;
+    // Registar o desconto aplicado no pedido guardado (booking_requests
+    // não tem colunas de desconto): linha estruturada nas notas, sem
+    // apagar o que o hóspede escreveu. Total guardado = total com desconto.
+    const discountLabel = !isStay || submitDiscountPercent === 0
+      ? ""
+      : submitIsPromo
+        ? `Desconto Ano Novo ${submitDiscountPercent}%`
+        : `Desconto estadia longa ${submitDiscountPercent}%`;
+    const notesWithDiscount = discountLabel
+      ? `${notes ? notes + "\n" : ""}[${discountLabel} | subtotal ${subtotal}€ | poupança ${submitDiscountAmount}€ | total ${submitTotalPrice}€]`
+      : notes;
+
     const bookingData = {
       name: name,
       email: formData.get("email") as string,
@@ -385,8 +536,8 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
       check_in: checkIn || null,
       check_out: checkOut || null,
       guests: guests,
-      notes: notes,
-      total_price: bookingType === "Alojamento Exclusivo" ? totalPrice : 0,
+      notes: notesWithDiscount,
+      total_price: bookingType === "Alojamento Exclusivo" ? submitTotalPrice : 0,
       action_type: actionType,
       status: actionType === 'reservar' ? 'pendente_pagamento' : 'pendente'
     };
@@ -403,9 +554,10 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
       await fetch('/api/send-booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...bookingData, totalPrice, discountPercent, extraGuestsFee, totalNights }),
+        body: JSON.stringify({ ...bookingData, totalPrice: submitTotalPrice, discountPercent: submitDiscountPercent, discountLabel, discountAmount: submitDiscountAmount, subtotal, extraGuestsFee, totalNights }),
       });
       
+      track("reservas_submitted", { locale, action: actionType, discountPercent: submitDiscountPercent });
       const successText = actionType === 'reservar' ? t.successBook : t.successInfo;
 
       setStatus({ type: "success", text: successText });
@@ -465,6 +617,16 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
             {t.intro}
           </p>
         </div>
+
+        {/* BANNER DESCONTO ANO NOVO: anuncia em dez, ativo 1–31 jan 2027 */}
+        {(isNewYearPromoWindow(lisbonDate) || isNewYearPromoSoon(lisbonDate)) && (
+          <div className="bg-[#084063] text-white text-center px-4 py-3 sm:py-4 mb-5 md:mb-8">
+            <p className="text-xs sm:text-sm font-medium tracking-wide">
+              {isNewYearPromoWindow(lisbonDate) ? t.newYearBanner : t.newYearBannerSoon}
+            </p>
+            <p className="text-[11px] sm:text-xs font-light opacity-80 mt-1">{t.newYearBannerNote}</p>
+          </div>
+        )}
 
         {/* CAIXA DE REGRAS VISÍVEIS */}
         <div className="bg-white p-4 sm:p-6 border border-stone-200 mb-5 md:mb-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-xs text-stone-600 font-light shadow-xs">
@@ -565,7 +727,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
         <div className="bg-white p-4 sm:p-8 md:p-12 shadow-sm border border-stone-200 relative">
           
           {/* HONEYPOT FIELD NO FORMULÁRIO GERAL (Impede submissão pelo enter se focado) */}
-          <form className="space-y-5 sm:space-y-8">
+          <form className="space-y-5 sm:space-y-8" onFocus={markFormStart}>
             <div className="absolute opacity-0 -z-50 h-0 w-0 overflow-hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -634,24 +796,32 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
                     </p>
                     {discountPercent > 0 && (
                       <p className="text-xs text-green-700 font-medium mt-1">
-                        ✨ {t.discountApplied}: {discountPercent}% ({totalNights >= 30 ? t.monthlyStay : t.weeklyStay})
+                        {isNewYearPromoApplied
+                          ? `${t.newYearDiscountApplied}: −${discountPercent}%`
+                          : `${t.discountApplied}: −${discountPercent}% (${totalNights >= 30 ? t.monthlyStay : t.weeklyStay})`}
+                        {" · "}{t.youSave} {formatEUR(Math.round(discountAmount * 100) / 100, locale)}
                       </p>
                     )}
                   </div>
                   <div className="text-right w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-200">
                     <p className="text-xs uppercase tracking-widest text-stone-600 mb-1">{t.estimated}</p>
-                    <p className="text-2xl font-light text-[#084063]">{totalPrice}€</p>
+                    {discountPercent > 0 && (
+                      <p className="text-sm font-light text-red-600 line-through decoration-red-600">
+                        {formatEUR(subtotal, locale)}
+                      </p>
+                    )}
+                    <p className="text-2xl font-light text-[#084063]">{formatEUR(totalPrice, locale)}</p>
                   </div>
                 </div>
               )}
 
               <div className="relative z-0">
                 <label htmlFor="name" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.fullName}</label>
-                <input required type="text" id="name" name="name" className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
+                <input required type="text" id="name" name="name" value={leadName} onChange={(e) => setLeadName(e.target.value)} className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
               </div>
               <div className="relative z-0">
                 <label htmlFor="email" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">Email *</label>
-                <input required type="email" id="email" name="email" className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
+                <input required type="email" id="email" name="email" value={leadEmail} onChange={(e) => setLeadEmail(e.target.value)} className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] text-sm sm:text-base rounded-none" />
               </div>
               <div className="relative z-0">
                 <label htmlFor="phone" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.phone}</label>
@@ -676,6 +846,13 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
                 <label htmlFor="notes" className="block text-xs uppercase tracking-widest font-medium text-[#084063] mb-2">{t.notes}</label>
                 <textarea id="notes" name="notes" rows={3} placeholder={t.notesPlaceholder} className="w-full px-4 py-3 border border-stone-200 focus:outline-none focus:border-[#084063] resize-none text-sm sm:text-base rounded-none"></textarea>
               </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <input type="checkbox" id="lead-consent" checked={leadConsent} onChange={(e) => setLeadConsent(e.target.checked)} className="mt-1 h-4 w-4 border-stone-300 text-[#084063] focus:ring-[#084063]" />
+              <label htmlFor="lead-consent" className="text-xs sm:text-sm font-light text-stone-600 leading-relaxed mt-0.5">
+                {t.leadConsent}
+              </label>
             </div>
 
             <div className="flex items-start gap-3">

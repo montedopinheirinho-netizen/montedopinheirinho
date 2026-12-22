@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
   try {
-    const { name, email, phone, booking_type, check_in, check_out, guests, notes, language, totalPrice, action_type } = await request.json();
+    const { name, email, phone, booking_type, check_in, check_out, guests, notes, language, totalPrice, action_type, discountLabel, discountAmount, subtotal } = await request.json();
 
     const isImmediateBooking = action_type === 'reservar';
 
@@ -87,6 +87,7 @@ export async function POST(request: Request) {
           ${check_out ? `<li><strong>Check-out:</strong> ${check_out}</li>` : ''}
           <li><strong>Hóspedes:</strong> ${guests}</li>
           <li><strong>Valor Estimado:</strong> ${totalPrice ? totalPrice + '€' : 'Sob consulta'}</li>
+          ${discountLabel ? `<li><strong>Desconto:</strong> ${discountLabel} (subtotal ${subtotal}€, poupança ${discountAmount}€)</li>` : ''}
           <li><strong>Notas:</strong> ${notes || 'Nenhuma'}</li>
         </ul>
         <p style="margin-top: 30px; font-size: 12px; color: #666;">
