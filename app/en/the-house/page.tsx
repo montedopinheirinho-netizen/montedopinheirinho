@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import GaleriaMonte from "../../components/GaleriaMonte";
+import { getSiteConfig } from "../../../lib/site-config-server";
 import { pageMetadata } from "../../../lib/site";
 
 export const metadata = pageMetadata({
@@ -13,7 +14,8 @@ export const metadata = pageMetadata({
   imageAlt: "Living room and kitchen at Monte do Pinheirinho",
 });
 
-export default function OMonte() {
+export default async function OMonte() {
+  const config = await getSiteConfig();
   return (
     <div className="flex flex-col w-full bg-white text-[#084063]">
       
@@ -124,7 +126,7 @@ export default function OMonte() {
             </div>
           </div>
           
-          <GaleriaMonte lang="en" />
+          <GaleriaMonte lang="en" fotos={config.fotos} />
         </div>
       </section>
 

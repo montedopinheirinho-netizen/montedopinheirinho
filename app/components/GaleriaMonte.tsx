@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { GALERIA_MONTE } from "../../lib/galeria";
+import type { FotoConfig } from "../../lib/site-config";
 
 // Galeria fotográfica com legenda escondida em overlay: aparece ao passar o
 // rato (hover) ou ao focar com o teclado (focus-within), numa faixa discreta
 // com gradiente azul do Monte na base da imagem. Em mobile, sem hover, a
 // legenda fica visível de forma discreta sobre a imagem.
-export default function GaleriaMonte({ lang }: { lang: "pt" | "en" }) {
+export default function GaleriaMonte({ lang, fotos }: { lang: "pt" | "en"; fotos?: FotoConfig[] }) {
+  const lista = (fotos?.length ? fotos : GALERIA_MONTE.map((f) => ({ ...f, visible: true }))).filter((f) => f.visible);
   return (
     <div className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4">
-      {GALERIA_MONTE.map((foto) => {
+      {lista.map((foto) => {
         const cap = lang === "pt" ? foto.capPt : foto.capEn;
         return (
           <figure

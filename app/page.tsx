@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { pageMetadata } from "../lib/site";
+import { getSiteConfig } from "../lib/site-config-server";
 
 export const metadata = pageMetadata({
   title: "Casa com Piscina perto de Porto Covo | Monte do Pinheirinho",
@@ -59,7 +60,8 @@ const faqItems = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const config = await getSiteConfig();
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -102,11 +104,11 @@ export default function Home() {
           <div className="w-16 h-[1px] bg-white/60 mb-4 md:mb-6"></div>
           
           <h2 className="text-sm sm:text-base md:text-xl text-white/95 font-light tracking-[0.16em] md:tracking-[0.3em] uppercase drop-shadow-md mb-3 md:mb-5 leading-relaxed">
-            A casa toda e os 6 hectares, só para o vosso grupo de 10–12 pessoas
+            {config.texts.heroSubtitlePt}
           </h2>
           
           <p className="text-white/85 font-light text-[11px] md:text-xs tracking-[0.14em] md:tracking-widest uppercase mb-8 md:mb-12 leading-relaxed">
-            6 hectares em Santiago do Cacém · 20 min de Porto Covo · 1h30 de Lisboa · desde 550€/noite
+            {config.texts.heroLinePt}
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 w-full sm:w-auto">
