@@ -51,7 +51,7 @@ const faqItems = [
   {
     question: "Quanto custa a estadia e como reservo?",
     answer:
-      "A reserva direta no nosso site começa nos 550€ por noite pela casa inteira (até 10 hóspedes incluídos; pessoa adicional 75€/noite), com preços por época no calendário. Há 15% de desconto em estadias de 7+ noites e 25% em estadias de 30+ noites.",
+      "A reserva direta no nosso site começa nos 550€ por noite pela casa inteira (até 10 hóspedes incluídos; pessoa adicional 75€/noite), com preços por época no calendário. Há 15% de desconto em estadias de 7+ noites e 25% em estadias de um mês inteiro (29+ noites).",
   },
   {
     question: "Posso celebrar um casamento ou evento no Monte?",

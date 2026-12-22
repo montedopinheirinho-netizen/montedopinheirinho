@@ -52,7 +52,7 @@ const faqItems = [
   {
     question: "How much does a stay cost, and how do I book?",
     answer:
-      "Booking direct on our website starts at €550 per night for the whole house (up to 10 guests included; extra guest €75/night), with seasonal rates on the calendar. Stays of 7+ nights get 15% off and stays of 30+ nights 25% off.",
+      "Booking direct on our website starts at €550 per night for the whole house (up to 10 guests included; extra guest €75/night), with seasonal rates on the calendar. Stays of 7+ nights get 15% off and stays of a full month (29+ nights) 25% off.",
   },
   {
     question: "Can we hold a wedding or event at the house?",

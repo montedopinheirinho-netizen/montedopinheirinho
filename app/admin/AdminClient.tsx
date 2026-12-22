@@ -123,7 +123,7 @@ export default function AdminClient() {
       {tab === "promocoes" && (
         <section className={section}>
           <h2 className={h2}>Promoção</h2>
-          <p className={hint}>Desconto aplicado automaticamente nas reservas feitas entre as datas. Não acumula com o desconto de estadia longa — aplica-se só o melhor.</p>
+          <p className={hint}>Desconto aplicado automaticamente nas reservas feitas entre as datas (atualmente já ativo: 22 dez 2026 a 31 jan 2027, estadias em 2027). Não acumula com o desconto de estadia longa — aplica-se só o melhor. O limiar do mês inteiro (noites) define-se em Preços e regras.</p>
           <label className="flex items-center gap-3 mb-4 text-sm font-light">
             <input type="checkbox" checked={p.enabled} className="w-5 h-5 accent-[#084063]"
               onChange={(e) => set((c) => { c.promo.enabled = e.target.checked; })} />
@@ -131,7 +131,7 @@ export default function AdminClient() {
           </label>
           <div className="grid grid-cols-2 gap-4">
             <div><span className={label}>Desconto (%)</span>{numField(p.percent, (n) => set((c) => { c.promo.percent = n; }))}</div>
-            <div><span className={label}>Desconto 1 mês (%)</span>{numField(p.monthlyPercent, (n) => set((c) => { c.promo.monthlyPercent = n; }))}</div>
+            <div><span className={label}>Desconto mês inteiro ({r.monthlyNights}+ noites) (%)</span>{numField(p.monthlyPercent, (n) => set((c) => { c.promo.monthlyPercent = n; }))}</div>
             <div><span className={label}>Reservas desde</span><input type="date" value={p.start} className={input} onChange={(e) => set((c) => { c.promo.start = e.target.value; })} /></div>
             <div><span className={label}>Reservas até</span><input type="date" value={p.end} className={input} onChange={(e) => set((c) => { c.promo.end = e.target.value; })} /></div>
             <div><span className={label}>Anunciar a partir de</span><input type="date" value={p.announceFrom} className={input} onChange={(e) => set((c) => { c.promo.announceFrom = e.target.value; })} /></div>

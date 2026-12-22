@@ -98,7 +98,7 @@ const STRINGS = {
     capacityTitle: "Capacidade & Suplementos",
     capacity: <>Incluído para até <strong>10 hóspedes</strong>. Máximo de <strong>12 hóspedes</strong> (+75€/noite por pessoa adicional).</>,
     discountsTitle: "Descontos de Estadia",
-    discounts: <>• <strong>15% de desconto</strong> em 7+ noites.<br />• <strong>25% de desconto</strong> em estadias mensais (30+ noites).</>,
+    discounts: <>• <strong>15% de desconto</strong> em 7+ noites.<br />• <strong>25% de desconto</strong> em estadias de um mês inteiro (29+ noites).</>,
     rulesTitle: "Regras de Reserva",
     rules: "Época base: min. 2 noites | Maio: min. 2 | Junho: min. 3 | Julho: min. 4 | Agosto: min. 5 | Setembro: min. 3 | Natal/Ano Novo (22 dez–6 jan): min. 3 noites.",
     previous: "Anterior",
@@ -118,18 +118,18 @@ const STRINGS = {
     includesExtra: "Inclui",
     extraGuests: "hóspedes extra",
     discountApplied: "Desconto aplicado",
-    newYearBanner: "Ano Novo: 15% de desconto em todas as reservas feitas entre 1 e 31 de janeiro, para estadias em 2027",
-    newYearBannerSoon: "Ano Novo: a partir de 1 de janeiro, 15% de desconto em todas as reservas para estadias em 2027",
-    newYearBannerNote: "Aplicado automaticamente no total. Não é cumulativo: aplica-se só o melhor desconto (30+ noites: 25%). Eventos sob orçamento, fora da promoção.",
+    newYearBanner: "15% de desconto em reservas feitas até 31 de janeiro, para estadias em 2027 — e 25% em estadias de um mês inteiro (29+ noites)",
+    newYearBannerSoon: "Em breve: 15% de desconto em reservas para estadias em 2027 — e 25% em estadias de um mês inteiro (29+ noites)",
+    newYearBannerNote: "Aplicado automaticamente no total. Não é cumulativo: aplica-se só o melhor desconto (29+ noites: 25%). Eventos sob orçamento, fora da promoção.",
     newYearDiscountApplied: "Desconto Ano Novo aplicado",
     youSave: "Poupa",
     perNight: "por noite",
     nightSingular: "noite",
     subtotal: "Subtotal",
     extraSupplement: (n: number) => `Suplemento ${n} ${n === 1 ? "hóspede extra" : "hóspedes extra"}`,
-    januaryHintTitle: (percent: number) => `A partir de 1 de janeiro: ${percent}% de desconto`,
-    januaryHint: (percent: number) =>
-      `Se reservar entre 1 e 31 de janeiro, esta estadia tem ${percent}% de desconto (não cumulativo) e fica por`,
+    promoHintTitle: (percent: number, start: string) => `A partir de ${start}: ${percent}% de desconto`,
+    promoHint: (percent: number, start: string, end: string) =>
+      `Se reservar entre ${start} e ${end}, esta estadia tem ${percent}% de desconto (não cumulativo) e fica por`,
     leadConsent: "Quero receber por email um lembrete desta estadia e ofertas do Monte do Pinheirinho. Posso cancelar a qualquer momento. (Opcional — sem isto, não enviamos emails promocionais.)",
     monthlyStay: "Estadia Mensal",
     weeklyStay: "Estadia Semanal",
@@ -172,7 +172,7 @@ const STRINGS = {
     capacityTitle: "Capacity & supplements",
     capacity: <>Included for up to <strong>10 guests</strong>. Maximum <strong>12 guests</strong> (+€75/night per extra guest).</>,
     discountsTitle: "Long-stay discounts",
-    discounts: <>• <strong>15% off</strong> stays of 7+ nights.<br />• <strong>25% off</strong> monthly stays (30+ nights).</>,
+    discounts: <>• <strong>15% off</strong> stays of 7+ nights.<br />• <strong>25% off</strong> stays of a full month (29+ nights).</>,
     rulesTitle: "Booking rules",
     rules: "Low season: min. 2 nights | May: min. 2 | June: min. 3 | July: min. 4 | August: min. 5 | September: min. 3 | Christmas/New Year (22 Dec–6 Jan): min. 3 nights.",
     previous: "Previous",
@@ -192,18 +192,18 @@ const STRINGS = {
     includesExtra: "Includes",
     extraGuests: "extra guests",
     discountApplied: "Discount applied",
-    newYearBanner: "New Year: 15% off all bookings made between 1 and 31 January, for stays in 2027",
-    newYearBannerSoon: "New Year: from 1 January, 15% off all bookings for stays in 2027",
-    newYearBannerNote: "Applied automatically to the total. Discounts do not combine: only the best one applies (30+ nights: 25%). Events are quoted separately and excluded.",
+    newYearBanner: "15% off bookings made by 31 January, for stays in 2027 — and 25% off stays of a full month (29+ nights)",
+    newYearBannerSoon: "Coming soon: 15% off bookings for stays in 2027 — and 25% off stays of a full month (29+ nights)",
+    newYearBannerNote: "Applied automatically to the total. Discounts do not combine: only the best one applies (29+ nights: 25%). Events are quoted separately and excluded.",
     newYearDiscountApplied: "New Year discount applied",
     youSave: "You save",
     perNight: "per night",
     nightSingular: "night",
     subtotal: "Subtotal",
     extraSupplement: (n: number) => `Supplement for ${n} extra ${n === 1 ? "guest" : "guests"}`,
-    januaryHintTitle: (percent: number) => `From 1 January: ${percent}% off`,
-    januaryHint: (percent: number) =>
-      `Book between 1 and 31 January and this stay gets ${percent}% off (discounts do not combine), for a total of`,
+    promoHintTitle: (percent: number, start: string) => `From ${start}: ${percent}% off`,
+    promoHint: (percent: number, start: string, end: string) =>
+      `Book between ${start} and ${end} and this stay gets ${percent}% off (discounts do not combine), for a total of`,
     leadConsent: "Email me a reminder about this stay and offers from Monte do Pinheirinho. I can opt out at any time. (Optional — without this, we send no promotional email.)",
     monthlyStay: "Monthly stay",
     weeklyStay: "Weekly stay",
@@ -242,10 +242,11 @@ const STRINGS = {
 };
 
 // --- Desconto Ano Novo (promoção temporária, regras de Francisco 2026-12-22) ---
-// Entre 1 e 31 jan 2027 (Europe/Lisbon), TODAS as reservas para estadias
-// em 2027 têm 15%; 30+ noites sobe para 25%. NÃO cumulativo: aplica-se
-// só o melhor desconto. Antes de 1 jan o banner anuncia o início; depois
-// de 31 jan desaparece e voltam os preços/descontos normais.
+// Reservas feitas de 22 dez 2026 a 31 jan 2027 (Europe/Lisbon) para
+// estadias em 2027 têm 15%; um mês inteiro (29+ noites) sobe para 25%.
+// NÃO cumulativo: aplica-se só o melhor desconto. Datas/percentagens
+// vêm da config editável no /admin; depois do fim da janela o banner
+// desaparece e voltam os preços/descontos normais.
 type Promo = SiteConfig["promo"];
 
 function lisbonToday(): string {
@@ -264,16 +265,16 @@ function isNewYearPromoWindow(lisbonDate: string, promo: Promo): boolean {
 }
 
 function isNewYearPromoSoon(lisbonDate: string, promo: Promo): boolean {
-  // Anúncio elegante antes da abertura (ex.: story de 29 dez): só em
-  // dezembro de 2026, para não ficar um banner eterno fora de época.
+  // Anúncio antes da abertura, se a janela configurada ainda não começou
+  // (com as datas atuais a promoção já está ativa, por isso não aparece).
   return promo.enabled && lisbonDate >= promo.announceFrom && lisbonDate < promo.start;
 }
 
 /**
- * Percentagem de desconto: em janeiro, 15% em todas as estadias de 2027
- * e 25% em 30+ noites; fora da janela, o desconto de estadia longa
- * habitual (15% em 7+, 25% em 30+). Nunca acumula — só o melhor.
- * `isNewYearPromo` marca que o desconto vem da promoção de janeiro
+ * Percentagem de desconto: na janela da promoção, 15% em todas as
+ * estadias de 2027 e 25% em 29+ noites; fora da janela, o desconto de
+ * estadia longa habitual (15% em 7+, 25% em 29+). Nunca acumula.
+ * `isNewYearPromo` marca que o desconto vem da promoção
  * (para o selo/rótulo), mesmo quando coincide com o de estadia longa.
  */
 function discountFor(totalNights: number, checkIn: string, lisbonDate: string, config: SiteConfig) {
@@ -292,6 +293,16 @@ function discountFor(totalNights: number, checkIn: string, lisbonDate: string, c
     percent: Math.max(longStayPercent, newYearPercent),
     isNewYearPromo: inPromo,
   };
+}
+
+function formatPromoDate(iso: string, locale: "pt" | "en"): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day) return iso;
+  const monthsPt = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const monthsEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return locale === "pt"
+    ? `${day} de ${monthsPt[month - 1]} de ${year}`
+    : `${day} ${monthsEn[month - 1]} ${year}`;
 }
 
 function formatEUR(value: number, locale: "pt" | "en"): string {
@@ -459,12 +470,12 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
 
   const totalPrice = Math.round((subtotal - discountAmount) * 100) / 100;
 
-  // Antes da janela da promoção (dezembro): mostrar quanto esta estadia
-  // ficaria se a reserva fosse feita em janeiro, sem aplicar desconto já.
-  // Só quando janeiro é mesmo melhor do que o desconto atual (ex.: 6
-  // noites em dezembro sem desconto → 15% em janeiro; 7+ já têm 15%).
-  // Percentagens/datas vêm da config editável no /admin.
-  const januaryPercent =
+  // Antes da janela da promoção (se as datas configuradas ainda não
+  // começaram): mostrar quanto esta estadia ficaria reservando na
+  // janela, sem aplicar desconto já. Só quando é mesmo melhor do que
+  // o desconto atual. Com as datas atuais a promoção já está ativa e
+  // esta caixa não aparece — o desconto entra logo no resumo acima.
+  const promoSoonPercent =
     totalNights > 0 &&
     (config.promo.stayYear === 0 || checkIn.startsWith(`${config.promo.stayYear}-`)) &&
     isNewYearPromoSoon(lisbonDate, config.promo)
@@ -472,9 +483,9 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
         ? config.promo.monthlyPercent
         : config.promo.percent
       : 0;
-  const showJanuaryHint = januaryPercent > discountPercent;
-  const januaryTotal = Math.round(subtotal * (1 - januaryPercent / 100) * 100) / 100;
-  const januarySaving = Math.round((totalPrice - januaryTotal) * 100) / 100;
+  const showPromoHint = promoSoonPercent > discountPercent;
+  const promoSoonTotal = Math.round(subtotal * (1 - promoSoonPercent / 100) * 100) / 100;
+  const promoSoonSaving = Math.round((totalPrice - promoSoonTotal) * 100) / 100;
 
   const handleActionSubmit = async (actionType: 'reservar' | 'informacao', e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -652,7 +663,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
           </p>
         </div>
 
-        {/* BANNER DESCONTO ANO NOVO: anuncia em dez, ativo 1–31 jan 2027 */}
+        {/* BANNER DESCONTO ANO NOVO: ativo de 22 dez 2026 a 31 jan 2027 (datas da config) */}
         {(isNewYearPromoWindow(lisbonDate, config.promo) || isNewYearPromoSoon(lisbonDate, config.promo)) && (
           <div className="bg-[#084063] text-white text-center px-4 py-3 sm:py-4 mb-5 md:mb-8">
             <p className="text-xs sm:text-sm font-medium tracking-wide">
@@ -885,20 +896,20 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
                       </span>
                     </p>
                   </div>
-                  {showJanuaryHint && (
+                  {showPromoHint && (
                     <div className="mt-4 bg-[#084063]/5 border border-[#084063]/20 px-4 py-3">
                       <p className="text-xs font-medium uppercase tracking-widest text-[#084063] mb-1">
-                        {t.januaryHintTitle(januaryPercent)}
+                        {t.promoHintTitle(promoSoonPercent, formatPromoDate(config.promo.start, locale))}
                       </p>
                       <p className="text-sm font-light text-stone-700">
-                        {t.januaryHint(januaryPercent)}{" "}
+                        {t.promoHint(promoSoonPercent, formatPromoDate(config.promo.start, locale), formatPromoDate(config.promo.end, locale))}{" "}
                         <span className="line-through decoration-red-600 text-red-600">
                           {formatEUR(totalPrice, locale)}
                         </span>{" "}
                         <strong className="font-medium text-[#084063]">
-                          {formatEUR(januaryTotal, locale)}
+                          {formatEUR(promoSoonTotal, locale)}
                         </strong>{" "}
-                        ({t.youSave} {formatEUR(januarySaving, locale)})
+                        ({t.youSave} {formatEUR(promoSoonSaving, locale)})
                       </p>
                     </div>
                   )}
