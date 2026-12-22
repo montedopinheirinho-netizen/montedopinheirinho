@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     // servido pequeno pelo otimizador em vez do PNG original.
     remotePatterns: [
       { protocol: "https", hostname: "www.epicoeventos.pt", pathname: "/logo.png" },
+      // Fotografias carregadas no /admin (Supabase Storage).
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
     ],
   },
 };

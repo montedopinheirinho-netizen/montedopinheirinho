@@ -1,5 +1,6 @@
 import { pageMetadata } from "../../lib/site";
 import ReservasClient from "./ReservasClient";
+import { getSiteConfig } from "../../lib/site-config-server";
 
 export const metadata = pageMetadata({
   title: "Reserva Direta e Preços | Monte do Pinheirinho",
@@ -15,7 +16,8 @@ export const metadata = pageMetadata({
 // nem meses pré-renderizados desatualizados.
 export const dynamic = "force-dynamic";
 
-export default function Reservas() {
+export default async function Reservas() {
+  const config = await getSiteConfig();
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Lisbon",
     year: "numeric",
@@ -36,6 +38,7 @@ export default function Reservas() {
       initialYear={year}
       initialMonth={month - 1}
       initialToday={`${year}-${pad(month)}-${pad(day)}`}
+      config={config}
     />
   );
 }
