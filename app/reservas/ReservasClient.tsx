@@ -120,6 +120,13 @@ const STRINGS = {
     newYearBannerNote: "Aplicado automaticamente no total. Não é cumulativo: aplica-se só o melhor desconto (30+ noites: 25%). Eventos sob orçamento, fora da promoção.",
     newYearDiscountApplied: "Desconto Ano Novo aplicado",
     youSave: "Poupa",
+    perNight: "por noite",
+    nightSingular: "noite",
+    subtotal: "Subtotal",
+    extraSupplement: (n: number) => `Suplemento ${n} ${n === 1 ? "hóspede extra" : "hóspedes extra"}`,
+    januaryHintTitle: "A partir de 1 de janeiro: 15% de desconto",
+    januaryHint: (percent: number) =>
+      `Se reservar entre 1 e 31 de janeiro, esta estadia tem ${percent}% de desconto (não cumulativo) e fica por`,
     leadConsent: "Quero receber por email um lembrete desta estadia e ofertas do Monte do Pinheirinho. Posso cancelar a qualquer momento. (Opcional — sem isto, não enviamos emails promocionais.)",
     monthlyStay: "Estadia Mensal",
     weeklyStay: "Estadia Semanal",
@@ -187,6 +194,13 @@ const STRINGS = {
     newYearBannerNote: "Applied automatically to the total. Discounts do not combine: only the best one applies (30+ nights: 25%). Events are quoted separately and excluded.",
     newYearDiscountApplied: "New Year discount applied",
     youSave: "You save",
+    perNight: "per night",
+    nightSingular: "night",
+    subtotal: "Subtotal",
+    extraSupplement: (n: number) => `Supplement for ${n} extra ${n === 1 ? "guest" : "guests"}`,
+    januaryHintTitle: "From 1 January: 15% off",
+    januaryHint: (percent: number) =>
+      `Book between 1 and 31 January and this stay gets ${percent}% off (discounts do not combine), for a total of`,
     leadConsent: "Email me a reminder about this stay and offers from Monte do Pinheirinho. I can opt out at any time. (Optional — without this, we send no promotional email.)",
     monthlyStay: "Monthly stay",
     weeklyStay: "Weekly stay",
@@ -411,6 +425,9 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   let baseNightlyTotal = 0;
   let totalNights = 0;
   let requiredMinStay = 2;
+  // Noites agrupadas por preço (a estadia pode atravessar épocas),
+  // para o resumo mostrar "550 € × 6 noites" linha a linha.
+  const nightRateGroups = new Map<number, number>();
 
   if (checkIn && checkOut && checkIn < checkOut) {
     let curr = new Date(checkIn);
@@ -422,6 +439,7 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
       const dateStr = curr.toISOString().split("T")[0];
       const rate = getNightPricing(dateStr);
       baseNightlyTotal += rate.price;
+      nightRateGroups.set(rate.price, (nightRateGroups.get(rate.price) ?? 0) + 1);
       totalNights++;
       curr.setDate(curr.getDate() + 1);
     }
@@ -441,6 +459,20 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
   const discountAmount = subtotal * (discountPercent / 100);
 
   const totalPrice = Math.round((subtotal - discountAmount) * 100) / 100;
+
+  // Antes da janela (dezembro): mostrar quanto esta estadia ficaria se
+  // a reserva fosse feita em janeiro, sem aplicar desconto já. Só quando
+  // janeiro é mesmo melhor do que o desconto atual (ex.: 6 noites em
+  // dezembro sem desconto → 15% em janeiro; 7+ noites já têm 15%).
+  const januaryPercent =
+    totalNights > 0 && checkIn.startsWith("2027-") && isNewYearPromoSoon(lisbonDate)
+      ? totalNights >= 30
+        ? 25
+        : 15
+      : 0;
+  const showJanuaryHint = januaryPercent > discountPercent;
+  const januaryTotal = Math.round(subtotal * (1 - januaryPercent / 100) * 100) / 100;
+  const januarySaving = Math.round((totalPrice - januaryTotal) * 100) / 100;
 
   const handleActionSubmit = async (actionType: 'reservar' | 'informacao', e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -786,32 +818,86 @@ export default function ReservasClient({ initialYear, initialMonth, initialToday
                 />
               </div>
 
-              {/* Caixa de Resumo de Preço Dinâmico */}
+              {/* Caixa de Resumo de Preço Dinâmico — estilo Booking:
+                  preço/noite × noites, suplemento, subtotal, desconto
+                  com poupança, total em destaque e preço antes riscado
+                  a vermelho quando há desconto. */}
               {bookingType === "Alojamento Exclusivo" && checkIn && checkOut && checkIn < checkOut && (
-                <div className="md:col-span-2 bg-stone-50 p-5 sm:p-6 border border-stone-200 flex flex-col sm:flex-row justify-between items-center gap-4 relative z-0">
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-stone-600 mb-1">{t.summary}</p>
-                    <p className="text-sm font-medium text-[#084063]">
-                      {totalNights} {t.nights} ({guests} {t.guestsWord} {extraGuests > 0 ? `• ${t.includesExtra} ${extraGuests} ${t.extraGuests}` : ""})
+                <div className="md:col-span-2 bg-stone-50 p-5 sm:p-6 border border-stone-200 relative z-0">
+                  <p className="text-xs uppercase tracking-widest text-stone-600 mb-1">{t.summary}</p>
+                  <p className="text-sm font-medium text-[#084063] mb-4">
+                    {totalNights} {t.nights} ({guests} {t.guestsWord})
+                  </p>
+                  <dl className="text-sm font-light text-stone-700 space-y-2">
+                    {[...nightRateGroups.entries()].map(([price, count]) => (
+                      <div key={price} className="flex justify-between gap-4">
+                        <dt>
+                          {formatEUR(price, locale)} {t.perNight} × {count}{" "}
+                          {count === 1 ? t.nightSingular : t.nights}
+                        </dt>
+                        <dd className="whitespace-nowrap">{formatEUR(price * count, locale)}</dd>
+                      </div>
+                    ))}
+                    {extraGuests > 0 && (
+                      <div className="flex justify-between gap-4">
+                        <dt>
+                          {t.extraSupplement(extraGuests)} (75&nbsp;€ × {extraGuests} × {totalNights}{" "}
+                          {t.nights})
+                        </dt>
+                        <dd className="whitespace-nowrap">{formatEUR(extraGuestsFee, locale)}</dd>
+                      </div>
+                    )}
+                    {(extraGuests > 0 || discountPercent > 0) && (
+                      <div className="flex justify-between gap-4 pt-2 border-t border-stone-200">
+                        <dt>{t.subtotal}</dt>
+                        <dd className="whitespace-nowrap">{formatEUR(subtotal, locale)}</dd>
+                      </div>
+                    )}
+                    {discountPercent > 0 && (
+                      <div className="flex justify-between gap-4 text-green-700 font-medium">
+                        <dt>
+                          {isNewYearPromoApplied
+                            ? `${t.newYearDiscountApplied}: −${discountPercent}%`
+                            : `${t.discountApplied}: −${discountPercent}% (${totalNights >= 30 ? t.monthlyStay : t.weeklyStay})`}
+                          {" · "}
+                          {t.youSave} {formatEUR(Math.round(discountAmount * 100) / 100, locale)}
+                        </dt>
+                        <dd className="whitespace-nowrap">
+                          −{formatEUR(Math.round(discountAmount * 100) / 100, locale)}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                  <div className="flex flex-wrap justify-between items-end gap-2 mt-4 pt-4 border-t border-stone-200">
+                    <p className="text-xs uppercase tracking-widest text-stone-600">{t.estimated}</p>
+                    <p className="text-right">
+                      {discountPercent > 0 && (
+                        <span className="text-sm font-light text-red-600 line-through decoration-red-600 mr-3">
+                          {formatEUR(subtotal, locale)}
+                        </span>
+                      )}
+                      <span className="text-2xl font-light text-[#084063]">
+                        {formatEUR(totalPrice, locale)}
+                      </span>
                     </p>
-                    {discountPercent > 0 && (
-                      <p className="text-xs text-green-700 font-medium mt-1">
-                        {isNewYearPromoApplied
-                          ? `${t.newYearDiscountApplied}: −${discountPercent}%`
-                          : `${t.discountApplied}: −${discountPercent}% (${totalNights >= 30 ? t.monthlyStay : t.weeklyStay})`}
-                        {" · "}{t.youSave} {formatEUR(Math.round(discountAmount * 100) / 100, locale)}
-                      </p>
-                    )}
                   </div>
-                  <div className="text-right w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-200">
-                    <p className="text-xs uppercase tracking-widest text-stone-600 mb-1">{t.estimated}</p>
-                    {discountPercent > 0 && (
-                      <p className="text-sm font-light text-red-600 line-through decoration-red-600">
-                        {formatEUR(subtotal, locale)}
+                  {showJanuaryHint && (
+                    <div className="mt-4 bg-[#084063]/5 border border-[#084063]/20 px-4 py-3">
+                      <p className="text-xs font-medium uppercase tracking-widest text-[#084063] mb-1">
+                        {t.januaryHintTitle}
                       </p>
-                    )}
-                    <p className="text-2xl font-light text-[#084063]">{formatEUR(totalPrice, locale)}</p>
-                  </div>
+                      <p className="text-sm font-light text-stone-700">
+                        {t.januaryHint(januaryPercent)}{" "}
+                        <span className="line-through decoration-red-600 text-red-600">
+                          {formatEUR(totalPrice, locale)}
+                        </span>{" "}
+                        <strong className="font-medium text-[#084063]">
+                          {formatEUR(januaryTotal, locale)}
+                        </strong>{" "}
+                        ({t.youSave} {formatEUR(januarySaving, locale)})
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
