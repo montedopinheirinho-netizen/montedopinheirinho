@@ -33,13 +33,13 @@ export type SiteConfig = {
 export const DEFAULT_CONFIG: SiteConfig = {
   promo: {
     enabled: true, percent: 15, monthlyPercent: 25,
-    start: "2027-01-01", end: "2027-01-31", announceFrom: "2026-12-01", stayYear: 2027,
-    bannerPt: "Ano Novo: 15% de desconto em todas as reservas feitas entre 1 e 31 de janeiro, para estadias em 2027",
-    bannerEn: "New Year: 15% off all bookings made between 1 and 31 January, for stays in 2027",
-    bannerSoonPt: "Ano Novo: a partir de 1 de janeiro, 15% de desconto em todas as reservas para estadias em 2027",
-    bannerSoonEn: "New Year: from 1 January, 15% off all bookings for stays in 2027",
-    notePt: "Aplicado automaticamente no total. Não é cumulativo: aplica-se só o melhor desconto (30+ noites: 25%). Eventos sob orçamento, fora da promoção.",
-    noteEn: "Applied automatically to the total. Discounts do not combine: only the best one applies (30+ nights: 25%). Events are quoted separately and excluded.",
+    start: "2026-12-22", end: "2027-01-31", announceFrom: "2026-12-22", stayYear: 2027,
+    bannerPt: "15% de desconto em reservas feitas até 31 de janeiro, para estadias em 2027 — e 25% em estadias de um mês inteiro (29+ noites)",
+    bannerEn: "15% off bookings made by 31 January, for stays in 2027 — and 25% off stays of a full month (29+ nights)",
+    bannerSoonPt: "Em breve: 15% de desconto em reservas para estadias em 2027 — e 25% em estadias de um mês inteiro (29+ noites)",
+    bannerSoonEn: "Coming soon: 15% off bookings for stays in 2027 — and 25% off stays of a full month (29+ nights)",
+    notePt: "Aplicado automaticamente no total. Não é cumulativo: aplica-se só o melhor desconto (29+ noites: 25%). Eventos sob orçamento, fora da promoção.",
+    noteEn: "Applied automatically to the total. Discounts do not combine: only the best one applies (29+ nights: 25%). Events are quoted separately and excluded.",
     labelPt: "Desconto Ano Novo aplicado", labelEn: "New Year discount applied",
   },
   seasons: [
@@ -53,7 +53,7 @@ export const DEFAULT_CONFIG: SiteConfig = {
   ],
   rules: {
     includedGuests: 10, maxGuests: 12, extraGuestFee: 75,
-    weeklyPercent: 15, weeklyNights: 7, monthlyPercent: 25, monthlyNights: 30,
+    weeklyPercent: 15, weeklyNights: 7, monthlyPercent: 25, monthlyNights: 29,
   },
   texts: {
     heroSubtitlePt: "A casa toda e os 6 hectares, só para o vosso grupo de 10–12 pessoas",

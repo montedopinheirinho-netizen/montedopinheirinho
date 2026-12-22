@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { getSiteConfig } from "../../../lib/site-config-server";
 
 // Recuperação de leads abandonados (Vercel Cron, 1x/dia — ver vercel.json).
 // Envia UM email a quem deixou email+datas COM consentimento e não
@@ -50,8 +51,19 @@ export async function GET(request: Request) {
   }
 
   const today = lisbonToday();
-  const inPromo = today >= "2027-01-01" && today <= "2027-01-31";
-  const promoSoon = today >= "2026-12-01" && today < "2027-01-01";
+  // Promoção vem da config editável no /admin (defaults: reservas de
+  // 22 dez 2026 a 31 jan 2027, estadias em 2027, 15% / 25% em 29+).
+  const { promo, rules } = await getSiteConfig();
+  const inPromo = promo.enabled && today >= promo.start && today <= promo.end;
+  const promoSoon = promo.enabled && today >= promo.announceFrom && today < promo.start;
+  const fmtDate = (iso: string, en: boolean) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    if (!y || !m || !d) return iso;
+    const months = en
+      ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+      : ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    return en ? `${d} ${months[m - 1]} ${y}` : `${d} de ${months[m - 1]} de ${y}`;
+  };
   let sent = 0;
   let converted = 0;
 
@@ -71,17 +83,19 @@ export async function GET(request: Request) {
     }
 
     const en = lead.language === "en";
+    const stayYearPt = promo.stayYear ? ` de ${promo.stayYear}` : "";
+    const stayYearEn = promo.stayYear ? ` ${promo.stayYear}` : "";
     const promoLine = inPromo
       ? en
-        ? "Book in January and get 15% off your 2027 stay (25% for 30+ nights), applied automatically — discounts do not combine."
-        : "Reserve em janeiro e tenha 15% de desconto na sua estadia de 2027 (25% em 30+ noites), aplicado automaticamente — os descontos não são cumulativos."
+        ? `Book by ${fmtDate(promo.end, true)} and get ${promo.percent}% off your${stayYearEn} stay (${promo.monthlyPercent}% for ${rules.monthlyNights}+ nights), applied automatically — discounts do not combine.`
+        : `Reserve até ${fmtDate(promo.end, false)} e tenha ${promo.percent}% de desconto na sua estadia${stayYearPt} (${promo.monthlyPercent}% em ${rules.monthlyNights}+ noites), aplicado automaticamente — os descontos não são cumulativos.`
       : promoSoon
         ? en
-          ? "From 1 January, bookings for 2027 stays get 15% off (25% for 30+ nights)."
-          : "A partir de 1 de janeiro, as reservas para estadias em 2027 têm 15% de desconto (25% em 30+ noites)."
+          ? `From ${fmtDate(promo.start, true)}, bookings for${stayYearEn} stays get ${promo.percent}% off (${promo.monthlyPercent}% for ${rules.monthlyNights}+ nights).`
+          : `A partir de ${fmtDate(promo.start, false)}, as reservas para estadias${stayYearPt} têm ${promo.percent}% de desconto (${promo.monthlyPercent}% em ${rules.monthlyNights}+ noites).`
         : en
-          ? "Long stays get 15% off (7+ nights) and 25% off (30+ nights)."
-          : "Estadias longas têm 15% de desconto (7+ noites) e 25% (30+ noites).";
+          ? `Long stays get ${rules.weeklyPercent}% off (${rules.weeklyNights}+ nights) and ${rules.monthlyPercent}% off (${rules.monthlyNights}+ nights).`
+          : `Estadias longas têm ${rules.weeklyPercent}% de desconto (${rules.weeklyNights}+ noites) e ${rules.monthlyPercent}% (${rules.monthlyNights}+ noites).`;
     const link = en
       ? "https://www.montedopinheirinho.com/en/book"
       : "https://www.montedopinheirinho.com/reservas";
