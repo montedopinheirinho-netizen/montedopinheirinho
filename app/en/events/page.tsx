@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { pageMetadata } from "../../../lib/site";
-import EpicoSeal from "../../../components/EpicoSeal";
 
 export const metadata = pageMetadata({
   title: "Wedding Venue for 250 in the Alentejo | Monte do Pinheirinho",
@@ -64,6 +63,38 @@ export default function Eventos() {
         </div>
       </section>
 
+      {/* OFFICIAL PARTNER — ÉPICO EVENTOS */}
+      <section className="py-12 md:py-16 px-5 md:px-6 bg-white border-t border-stone-200">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12 text-center md:text-left">
+          <div className="shrink-0 rounded-md bg-white px-5 py-4 shadow-sm ring-1 ring-black/5">
+            <Image
+              src="https://www.epicoeventos.pt/logo.png"
+              alt="Épico Eventos"
+              width={132}
+              height={56}
+              sizes="132px"
+              className="h-auto w-[132px] object-contain"
+            />
+          </div>
+          <div>
+            <h2 className="text-xl md:text-2xl font-light uppercase tracking-[0.12em] md:tracking-widest mb-4">
+              Official partner
+            </h2>
+            <p className="text-stone-600 font-light text-sm md:text-base leading-relaxed mb-5">
+              Épico Eventos is the official events and wedding production partner at Monte do Pinheirinho. If you celebrate with us, the Épico team can support the design and production of your day, across 6 hectares reserved exclusively for up to 250 guests. Every event is priced by quote.
+            </p>
+            <a
+              href="https://www.epicoeventos.pt/fornecedores/monte-do-pinheirinho"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-[#084063] underline underline-offset-4 decoration-[#084063]/40 hover:decoration-[#084063] transition-colors"
+            >
+              Épico Eventos — wedding and event production at Monte do Pinheirinho
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* PORQUÊ O MONTE + CTA */}
       <section className="py-12 md:py-20 px-5 md:px-6 bg-stone-50 border-t border-stone-200">
         <div className="max-w-5xl mx-auto text-center">
@@ -76,10 +107,6 @@ export default function Eventos() {
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Between countryside and sea:</strong> Porto Covo beaches 20 minutes away and Vila Nova de Milfontes 25 minutes, for the wedding weekend.</li>
             <li className="bg-white border border-stone-200 p-5 md:p-6 text-stone-600 font-light text-sm md:text-[15px] leading-relaxed"><strong className="text-[#084063] font-medium">Close to Lisbon:</strong> about 1h30 by car to Santiago do Cacém, on the Alentejo coast.</li>
           </ul>
-          <div className="mb-8 md:mb-10 flex flex-col items-center gap-3">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-stone-500">In partnership with Épico Eventos</p>
-            <EpicoSeal locale="en" caption="Monte do Pinheirinho on Épico Eventos" />
-          </div>
           <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
             <Link href="/en/contact" className="px-8 py-3.5 md:px-10 md:py-4 bg-[#084063] text-white text-xs font-medium tracking-[0.2em] uppercase hover:opacity-90 transition-opacity">
               Ask for an event quote
